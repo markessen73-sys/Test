@@ -65,6 +65,16 @@ A later request stated that `Reference/Pandory1200` had been downloaded and extr
 
 Because the reference files are not present here, no Pandory1200 architecture, filesystem image, RetroArch packaging, keyboard, controller, graphics/audio, USB mount, or return-to-environment behavior has been inspected or verified.
 
+Second recheck after a follow-up stated the exact path `RETROBRO-C64/Reference/Pandory1200/`:
+
+- Direct lookup of `/agent/repos/Test/RETROBRO-C64/Reference/Pandory1200` reported that the path does not exist.
+- Ignored-file listing of `RETROBRO-C64/Reference/` still showed only `.gitkeep`.
+- Case-insensitive nearby searches for `Pandory1200` / `pandory1200` under `/agent/repos/Test` and `/agent/repos` found no files.
+- Project and user stores were also checked for `Pandory1200`; no matching files were found.
+- Fetched the PR branch and `main` again; `RETROBRO-C64/Reference/` still contained only `.gitkeep`.
+
+The requested direct file-evidence analysis therefore remains blocked in this VM.
+
 ## Current conclusion
 
 Pandory may become useful if THEA1200 support is proven, but it cannot currently be used as a foundation for Retrobro C64 design. The immediate blockers are access to the stated `Reference/Pandory1200` tree in this checkout and a verified THEA1200 USB launch method.
