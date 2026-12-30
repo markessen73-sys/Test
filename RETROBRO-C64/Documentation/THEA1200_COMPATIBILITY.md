@@ -2,57 +2,60 @@
 
 ## Scope
 
-This document records current compatibility assumptions and the evidence still needed for Retrobro C64 on THEA1200.
+This document records what is and is not known about THEA1200 compatibility for Retrobro C64. It intentionally avoids equating THEA1200 with THEA500 Mini, THEC64, or any other device until reliable evidence is supplied.
 
 ## Verified local evidence
 
-- No THEA1200 reference files, manuals, firmware extracts, logs, screenshots, or existing compatibility notes were present in the checkout before this documentation was created.
+- No THEA1200 reference files, manuals, firmware extracts, logs, screenshots, hardware photos, launcher files, keyboard maps, or compatibility notes were present before this documentation work.
 - No local files matched `THEA`, `A1200`, or `RETROBRO` before this documentation was created.
-- The repository's existing README describes a browser game project, not target hardware integration.
+- The repository's existing `/agent/repos/Test/README.md` describes a browser game project, not target hardware integration.
+- No reference package has been supplied or inspected locally.
 
-## Assumptions to validate
+## Unknowns that must not be assumed
 
-- THEA1200 is sufficiently close to THEA500 Mini-family hardware/software to use a Pandory-style USB launch method.
-- The target OS is Linux-based and can run native emulator binaries from a launcher environment.
-- The available CPU architecture is ARM, but exact ABI, libc, GPU/video stack, audio stack, and SDL support are unknown.
-- USB storage is the intended non-destructive delivery medium.
-
-## Compatibility dimensions
-
-| Dimension | Current status | Validation method |
+| Area | Status | Why it matters |
 |---|---:|---|
-| CPU architecture / ABI | Unknown | Inspect target binaries, firmware docs, or run controlled hardware test. |
-| OS and libc | Unknown | Inspect reference packages and linked dependencies. |
-| Graphics output | Unknown | Verify emulator video backend support on hardware. |
-| Audio output | Unknown | Test emulator audio with latency and stability checks. |
-| Input devices | Unknown | Test THEA1200 keyboard, gamepad, joystick, and virtual keyboard. |
-| USB filesystem support | Unknown | Verify supported partition table, filesystem, labels, and mount paths. |
-| Launcher integration | Unknown | Confirm Pandory/THEA entry format. |
-| Persistence | Unknown | Verify save locations survive reboot and are writable. |
+| Hardware identity | Unknown | Determines whether any other platform evidence is relevant. |
+| CPU architecture / ABI | Unknown | Determines whether standalone VICE or libretro binaries can run. |
+| OS and userspace | Unknown | Determines libc, dynamic linker, permissions, and executable format. |
+| Launcher model | Unknown | Determines whether USB entries can start native code. |
+| USB filesystem support | Unknown | Determines packaging and write/persistence design. |
+| Physical keyboard event model | Unknown | Determines symbolic/positional keyboard mapping strategy. |
+| Scancodes/keycodes | Unknown | Must be captured; they are not invented in these docs. |
+| Controller/joystick stack | Unknown | Determines joystick port mapping and hotkeys. |
+| Graphics/audio APIs | Unknown | Determines whether SDL, DRM/KMS, framebuffer, ALSA, PulseAudio, or another backend is viable. |
+| Pandory support | Unknown | Cannot be assumed from other devices. |
+
+## Compatibility principles
+
+1. Treat THEA1200 as an independent target.
+2. Consider THEA500 Mini, THEC64, Pandory, or RetroArch evidence only as background until matched to THEA1200 by reliable source material.
+3. Require a proven USB launch method before designing a final installer.
+4. Require captured input events before finalizing keyboard maps.
+5. Require hardware testing before claiming compatibility.
 
 ## Minimum compatibility test matrix
 
-1. Device recognizes USB media.
-2. Launcher displays Retrobro C64 entry.
-3. Emulator starts from launcher.
-4. Emulator exits cleanly back to launcher.
-5. Joystick directions and primary fire work.
-6. Keyboard input works for `RUN/STOP`, function keys, numbers, letters, space, return, and C64-specific keys.
-7. Disk image loads and can be swapped if needed.
-8. Tape image loads if tape support is in scope.
-9. Save data persists across emulator restart.
-10. Power-cycle does not corrupt USB data.
-11. Audio remains synchronized during gameplay.
-12. Video aspect ratio and scaling are acceptable on HDMI output.
+1. THEA1200 recognizes USB media prepared according to verified requirements.
+2. A proven launch method starts a known benign test payload or launcher entry from USB.
+3. Emulator starts from USB using the proven method.
+4. Emulator exits cleanly back to the launcher or documented recovery path.
+5. Physical letter, number, punctuation, cursor, function, modifier, and C64-special mappings work.
+6. Joystick/gamepad controls work and can select C64 joystick port 1 or 2.
+7. Disk image loading works using legal test media.
+8. Tape/cart support is tested only if it is in product scope.
+9. Save/config paths persist across emulator restart and device reboot.
+10. Power-cycle behavior does not corrupt USB data.
+11. Audio remains synchronized and video scaling/aspect ratio are acceptable.
 
 ## Hardware risks
 
-- THEA1200 may differ from THEA500 Mini enough that Pandory assumptions fail.
-- System libraries may not match emulator builds found online.
-- Input devices may be exposed differently than expected, especially keyboard matrix and joystick modes.
-- Launcher may enforce path, metadata, or signature rules not known from this checkout.
-- USB write behavior may be delayed or cached, risking save corruption if power is removed.
+- THEA1200 may not expose a native executable launch path from USB.
+- THEA1200 may use an input stack that does not match standard PC keyboard assumptions.
+- Physical key legends/positions may not map cleanly to C64 symbolic keys.
+- Runtime libraries may not support a downloaded or built emulator binary.
+- Launcher or firmware restrictions may require a device-specific integration rather than generic USB folders.
 
 ## Current conclusion
 
-Compatibility cannot be confirmed from the current local materials. The most responsible claim is that compatibility is technically plausible but unverified. A hardware-backed smoke test is required before moving from research to release packaging.
+Compatibility is unverified. The only reliable local conclusion is that evidence is missing and must be gathered before compatibility, launcher, or installer claims are made.

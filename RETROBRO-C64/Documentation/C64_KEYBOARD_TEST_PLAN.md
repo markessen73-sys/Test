@@ -1,0 +1,98 @@
+# C64 Keyboard Test Plan for THEA1200
+
+## Purpose
+
+This plan defines how to verify THEA1200 physical keyboard and controller input for Retrobro C64. It is a test plan only; it does not build an emulator or installer.
+
+## Preconditions
+
+- A proven THEA1200 USB launch method exists.
+- A selected emulator path exists: standalone VICE or VICE libretro.
+- Legal C64 test media is available, or the emulator can boot to BASIC without bundled media.
+- THEA1200 hardware or a reliably equivalent captured environment is available.
+- Key-event capture tooling is approved and safe for the target environment.
+
+## Evidence to capture
+
+For every physical key or controller input:
+
+| Field | Requirement |
+|---|---|
+| Physical label | Record the exact printed label on THEA1200. |
+| Physical position | Record row/column or nearby keys; photograph/manual reference if available. |
+| Input event | Capture actual event name/keycode/scancode; do not infer. |
+| Press/release behavior | Confirm both transitions and repeat behavior. |
+| Modifier behavior | Confirm Shift/CTRL/Commodore candidates and lock/toggle behavior. |
+| Emulator result | Record C64 key/action produced. |
+| Notes | Record conflicts, launcher reservations, or usability issues. |
+
+## Phase 1 - Physical event capture
+
+1. Capture all letter keys A-Z.
+2. Capture number row 0-9.
+3. Capture punctuation and symbol keys, including `*`, `@`, `:`, `;`, `+`, `-`, `=`, `/`, comma, period, pound, and arrows if present.
+4. Capture cursor keys.
+5. Capture Shift, CTRL, Alt/Meta/logo keys, Caps/Shift Lock, Escape, Tab, Home, Insert/Delete, Return, and Space.
+6. Capture F1-F8 or all available function keys.
+7. Capture any dedicated RUN/STOP, RESTORE, menu, reset, or help keys.
+8. Capture controller/joystick directions and buttons.
+
+## Phase 2 - BASIC typing smoke test
+
+At the C64 BASIC prompt, verify:
+
+- Letters A-Z type correctly.
+- Numbers 0-9 type correctly.
+- `LOAD"*",8,1` can be typed exactly.
+- `LIST`, `RUN`, and `SYS` can be typed and submitted.
+- Backspace/delete and insert behavior is understandable.
+- Cursor movement edits a BASIC line predictably.
+- Shifted symbols needed for filenames and BASIC syntax are reachable.
+
+## Phase 3 - C64 special keys
+
+| Feature | Test |
+|---|---|
+| RUN/STOP | Confirm it interrupts or stops a BASIC program where expected. |
+| RESTORE | Confirm emulator exposes RESTORE/NMI behavior or document limitation. |
+| Commodore key | Confirm combinations needed for symbols/shortcuts work. |
+| SHIFT LOCK | Confirm lock/toggle behavior or document replacement. |
+| Function keys | Confirm F1, F3, F5, F7 and shifted F2, F4, F6, F8 behavior. |
+| CLR/HOME | Confirm home and clear-screen behavior. |
+| Cursor keys | Confirm all four directions and shifted variants if relevant. |
+
+## Phase 4 - Symbolic vs positional comparison
+
+Run the same tests with both mapping strategies if the selected emulator supports them:
+
+| Criterion | Symbolic mapping | Positional mapping |
+|---|---|---|
+| BASIC typing accuracy | Record result | Record result |
+| C64 game compatibility | Record result | Record result |
+| Special key access | Record result | Record result |
+| User learnability | Record result | Record result |
+| Conflict with launcher hotkeys | Record result | Record result |
+
+Choose the mapping strategy that best supports the USB product's expected use, then document exceptions and hotkeys.
+
+## Phase 5 - Joystick and game tests
+
+- Verify joystick port 2 default with a legal joystick test program or game.
+- Verify joystick port 1 switching if needed.
+- Verify fire and secondary buttons.
+- Verify keyboard plus joystick simultaneous input.
+- Verify emulator menu, disk swap, and exit hotkeys do not conflict with gameplay.
+
+## Pass/fail criteria
+
+A keyboard mapping is release-candidate quality only when:
+
+- All common BASIC typing characters are reachable.
+- `RUN/STOP`, RESTORE handling, Commodore key, SHIFT LOCK strategy, and function keys are documented.
+- Joystick port behavior is documented and tested.
+- Launcher/emulator hotkey conflicts are resolved or listed as known limitations.
+- Exact THEA1200 input events are recorded from reliable evidence, not inferred.
+
+## Current status
+
+Not run. The repository has no THEA1200 hardware evidence, emulator build, VICE keymap, or proven USB launch method yet.

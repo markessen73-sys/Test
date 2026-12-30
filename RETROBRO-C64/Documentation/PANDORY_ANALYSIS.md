@@ -2,64 +2,57 @@
 
 ## Scope
 
-This document analyzes how Pandory could support a Retrobro C64 USB package for THEA1200-class hardware. It is based on safe local repository inspection plus assumptions that must be checked against a real Pandory package.
+This document evaluates Pandory only as a possible external launcher/reference path. It does not assume Pandory supports THEA1200 or that THEA1200 shares hardware, firmware, or launcher behavior with Pandory-supported devices.
 
 ## Verified local evidence
 
-- No Pandory archive, extracted package, launcher binary, config file, README, or script was present in the checkout before this documentation was created.
-- No local files matched the search term `Pandory` before this documentation was created.
-- Because no Pandory package is present, no command-line entrypoints, executable formats, folder names, or metadata fields have been locally verified.
+- No Pandory archive, extracted package, launcher binary, config file, README, or script was present before this documentation work.
+- No local files matched `Pandory` before this documentation was created.
+- No Pandory package has been supplied or inspected locally.
+- No command-line entrypoints, executable formats, folder names, metadata fields, or supported device list have been locally verified.
 
-## Assumptions to validate
+## Corrected position
 
-- Pandory provides a USB-based launch layer for THEA500 Mini-family devices.
-- Pandory can expose external software or emulator entries through menu metadata, scripts, or a known folder convention.
-- The target environment can execute ARM/Linux binaries from USB or from a copied runtime area.
-- Exit-to-menu and controller handoff require Pandory-specific wrapper behavior.
+Pandory must be treated as unverified for THEA1200 until a reliable THEA1200-specific Pandory package, compatibility statement, source, or hardware test is supplied. Evidence from THEA500 Mini or other devices is not enough by itself to define THEA1200 behavior.
 
-## Information needed from the reference package
+## Information needed if Pandory material is supplied
 
-When a Pandory package is supplied, inspect without executing unknown binaries:
+Inspect without executing unknown binaries:
 
-1. Top-level folder layout.
-2. Launcher metadata file names and formats.
-3. Existing emulator integration examples.
-4. Script conventions, shebangs, and environment variables.
-5. Expected executable permissions.
-6. Paths mounted from USB at runtime.
-7. Controller input handling or SDL configuration.
-8. Save-data and configuration persistence locations.
-9. Exit/restart behavior expected by the launcher.
-10. Any checksums, signing, or package validation requirements.
+1. Package name, version, source, and checksum.
+2. Explicit supported device list.
+3. Whether THEA1200 is named and under what firmware/version constraints.
+4. Top-level USB layout.
+5. Launcher metadata file names and formats.
+6. Existing emulator integration examples.
+7. Script conventions, shebangs, runtime dependencies, and environment variables.
+8. Expected executable permissions and filesystem requirements.
+9. USB mount paths at runtime.
+10. Input handling, SDL/evdev mapping, hotkeys, and controller configuration.
+11. Save-data and configuration persistence locations.
+12. Exit/restart behavior expected by the launcher.
+13. Any checksums, signing, or package validation requirements.
 
-## Likely integration points
+## Integration questions
 
-| Area | What to verify | Why it matters |
-|---|---|---|
-| USB root layout | Required directory names and entry discovery rules | Determines where Retrobro C64 files must live. |
-| Metadata format | Title, artwork, platform, executable, args | Determines how C64 entries appear in menus. |
-| Wrapper scripts | Environment setup, emulator launch, cleanup | Needed for reliable start and exit behavior. |
-| Controller config | SDL/Input mappings, keyboard injection | Determines whether THEA1200 input is usable. |
-| Save paths | Config, NVRAM, disks, snapshots | Prevents data loss and read-only failures. |
-| Runtime libraries | Bundled `.so` files or system libraries | Determines emulator binary compatibility. |
+| Question | Why it matters |
+|---|---|
+| Does Pandory explicitly support THEA1200? | Determines whether it is relevant or only background research. |
+| Does Pandory provide a generic USB app launcher? | Determines whether Retrobro C64 can be independent from internal storage. |
+| Does it include RetroArch/libretro? | Affects VICE libretro feasibility. |
+| Does it support standalone native binaries? | Affects standalone VICE feasibility. |
+| Does it provide input remapping? | Affects C64 keyboard/joystick strategy. |
+| Does it control exit-to-menu behavior? | Affects wrapper and product reliability. |
 
 ## Safe inspection approach
 
 - Store original archives in `RETROBRO-C64/Reference/` unchanged.
-- Record filename, size, and checksum before extraction.
-- Extract copies into a working folder under `RETROBRO-C64/Development/`.
-- Inspect text files with read-only tools.
-- Use `file`, checksums, and archive listing tools only when needed; do not execute package binaries or scripts.
-- Document every verified path and launcher convention before producing USB build content.
-
-## Open questions
-
-- Does Pandory officially support THEA1200, or only THEA500 Mini / related devices?
-- Does it already include a C64 emulator, or must Retrobro provide one?
-- Are launcher entries generated dynamically, manually declared, or discovered by folder structure?
-- Does the launcher support per-game arguments, disk swapping, and virtual keyboard overlays?
-- Does Pandory require FAT32, exFAT, specific labels, or partition layout on USB media?
+- Record filename, size, checksum, provenance, and version.
+- Extract only a copy into a working area under `RETROBRO-C64/Development/`.
+- Inspect text files and metadata with read-only tools.
+- Use archive listing and file-identification tools when needed; do not execute supplied binaries or scripts.
+- Promote only verified THEA1200-relevant findings into USB or installer design.
 
 ## Current conclusion
 
-Pandory is a plausible launch layer for a Retrobro C64 package, but no Pandory-specific behavior is verified from local evidence yet. The project is blocked on receiving a Pandory reference package or documentation before any USB launch method can be finalized.
+Pandory may become useful if THEA1200 support is proven, but it cannot currently be used as a foundation for Retrobro C64 design. The immediate blocker remains a verified THEA1200 USB launch method.

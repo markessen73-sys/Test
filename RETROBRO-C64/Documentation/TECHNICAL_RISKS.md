@@ -16,7 +16,7 @@ This document tracks current technical risks for Retrobro C64 on THEA1200 based 
 | Missing reference package prevents launcher verification | High | High | No Pandory/THEA1200 files found locally | Obtain reference package; hash and inspect safely. |
 | Emulator binary incompatible with target runtime | High | Medium | No target ABI/library evidence present | Verify architecture and dependencies before packaging. |
 | Keyboard mapping unusable for C64-specific keys | High | Medium | No target input maps or emulator config present | Build focused keymap tests early. |
-| USB layout assumptions wrong | High | Medium | No verified launcher folder convention | Derive layout from Pandory/THEA reference, not guesses. |
+| USB layout assumptions wrong | High | Medium | No verified launcher folder convention | Derive layout from THEA1200-specific evidence, and from Pandory only if THEA1200 support is proven. |
 | Licensing blocks redistribution | High | Medium | ROMs/games/emulators not present or reviewed | Track license for every payload; use placeholders until cleared. |
 | Save/config paths not writable or persistent | Medium | Medium | Target mount behavior unknown | Redirect writes to tested USB path; power-cycle test. |
 | Audio/video performance inadequate | Medium | Medium | Target hardware and emulator performance unknown | Benchmark VICE variants and lighter fallbacks. |
@@ -34,7 +34,7 @@ This document tracks current technical risks for Retrobro C64 on THEA1200 based 
 
 ## Missing references and blockers
 
-- Pandory package/documentation for THEA1200-class device.
+- THEA1200-specific launch documentation, plus Pandory documentation only if it explicitly supports THEA1200.
 - THEA1200 hardware documentation or confirmed target environment details.
 - Target-compatible C64 emulator binary/source and licenses.
 - Legal ROM/game/test-media plan.
@@ -42,4 +42,4 @@ This document tracks current technical risks for Retrobro C64 on THEA1200 based 
 
 ## Current conclusion
 
-The dominant risk is not code complexity; it is missing verified target evidence. The project should not proceed to final installer work until the reference package, emulator choice, and hardware smoke test are complete.
+The dominant risk is not code complexity; it is missing verified target evidence. The project should not proceed to final installer work until a proven THEA1200 USB launch method, emulator choice, and hardware smoke test are complete.

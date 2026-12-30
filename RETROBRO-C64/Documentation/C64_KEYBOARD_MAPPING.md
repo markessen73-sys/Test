@@ -2,61 +2,150 @@
 
 ## Scope
 
-This document outlines keyboard and controller mapping requirements for Retrobro C64 on THEA1200. It does not claim a final mapping because no target input reference files or hardware test results are present locally.
+This document defines a practical mapping framework for THEA1200 physical keys to Commodore 64 target keys. It does not invent THEA1200 scancodes, keycodes, or event names. Every input event is marked unverified until captured from THEA1200 hardware or a reliable THEA1200 reference package.
 
 ## Verified local evidence
 
-- No existing Retrobro C64 input configuration, emulator keymap, SDL mapping file, THEA1200 keyboard map, or test log was present before this documentation was created.
-- No C64 emulator package is present in the checkout, so exact keymap file syntax is not locally verified.
+- No existing Retrobro C64 input configuration, emulator keymap, SDL mapping file, THEA1200 keyboard map, scancode dump, or hardware test log was present before this documentation work.
+- No C64 emulator package or VICE configuration file is present locally, so exact keymap file syntax is not verified in this checkout.
+- No THEA1200 physical keyboard reference image/manual has been supplied or inspected locally.
 
-## Assumptions to validate
+## Mapping strategy
 
-- The C64 emulator will likely expose keyboard configuration through VICE-style, SDL-style, or emulator-specific keymap files.
-- THEA1200 has a physical keyboard or keyboard-like input path, but exact scancodes and special key behavior are unknown.
-- Gamepad/joystick input will be needed for common C64 software.
-- Some C64 keys do not map one-to-one to modern keyboards and may need shortcuts or an on-screen keyboard.
+The mapping must be built in this order:
 
-## C64 keys requiring attention
+1. Capture THEA1200 physical key events without assuming PC scancodes.
+2. Record key label, physical position, press/release behavior, modifiers, and repeat behavior.
+3. Decide whether the selected emulator should use **symbolic mapping** or **positional mapping**.
+4. Map all C64 matrix keys plus non-matrix actions such as RESTORE.
+5. Validate with BASIC typing, C64 matrix-sensitive software, joystick games, and launcher hotkeys.
 
-| C64 function/key | Mapping concern |
+## VICE keyboard configuration notes
+
+VICE commonly distinguishes between:
+
+- **Symbolic mapping**: host key symbols map to intended C64 characters/functions. This is usually better for text entry when host labels resemble the desired characters.
+- **Positional mapping**: host physical key positions map to C64 physical key positions. This can be better for software that expects C64 keyboard layout behavior or games using positional keys.
+
+Exact VICE keymap syntax, key names, command-line flags, and config paths must be verified against the chosen VICE build. Standalone VICE may expose direct keymap configuration; VICE libretro may route keyboard behavior through RetroArch/core options, remaps, or frontend hotkeys.
+
+## C64 matrix and special-key considerations
+
+The C64 keyboard is matrix-scanned through CIA ports. A commonly documented C64 matrix layout includes rows with keys such as:
+
+| Matrix area | Keys to verify |
 |---|---|
-| RESTORE | Often needs a special emulator action rather than normal key input. |
-| RUN/STOP | Must be easy to access for loading and breaking programs. |
-| Commodore key | No direct modern equivalent; needed for many shortcuts and symbols. |
-| SHIFT LOCK | May need toggle handling. |
-| Function keys F1-F8 | C64 uses shifted function pairs; emulator behavior must be verified. |
-| Cursor keys | C64 has two physical cursor keys with shift-modified directions. |
-| `@`, `*`, `£`, arrow symbols | Symbol positions differ from PC keyboards. |
-| Joystick ports 1/2 | Many games expect a specific port, usually port 2, but not universally. |
+| Row with cursor/function keys | `DEL/INST`, `RETURN`, cursor left/right, `F7`, `F1`, `F3`, `F5`, cursor up/down |
+| Letter/number rows | `1`-`0`, `QWERTY` letters, punctuation, shifts, `CTRL`, Commodore key, space, `RUN/STOP` |
+| Symbol rows | `+`, `-`, `*`, `/`, `=`, `@`, `:`, `;`, comma, period, pound, arrows, `CLR/HOME` |
 
-## Proposed mapping principles
+Important exceptions:
 
-1. Preserve normal typing for BASIC where possible.
-2. Make `RUN/STOP`, `RESTORE`, `Commodore`, function keys, and virtual keyboard access discoverable.
-3. Default joystick to the port most games expect, with a documented way to swap ports.
-4. Avoid mappings that conflict with launcher exit or system hotkeys.
-5. Keep a human-readable mapping table in `Development/` once emulator syntax is known.
-6. Validate with both BASIC input and real game controls.
+- **RESTORE** is not a normal matrix key; on real C64 hardware it is tied to a separate NMI path. Emulator support may expose it as a special action rather than a normal keymap entry.
+- **SHIFT LOCK** is mechanically a locked Shift on real C64 keyboards. Emulators may model it as a toggle, as left shift held, or not at all.
+- **Commodore key** has no common PC equivalent and must be assigned deliberately.
+- **Function keys** on C64 are paired: unshifted `F1`, `F3`, `F5`, `F7`; shifted access typically produces `F2`, `F4`, `F6`, `F8` behavior depending on emulator handling.
 
-## Candidate test cases
+## Practical THEA1200 physical key mapping table
 
-| Test | Expected result |
-|---|---|
-| Type `LOAD"*",8,1` and press Return | All required symbols and Return work. |
-| Use cursor movement in BASIC | Directions behave predictably. |
-| Trigger RUN/STOP | Emulator sends correct C64 key/action. |
-| Trigger RESTORE | Emulator action works or limitation is documented. |
-| Launch joystick game on port 2 | Movement and fire work. |
-| Swap joystick port | Port 1-only games become playable. |
-| Use F1/F3/F5/F7 menu/game actions | C64 function behavior is reachable. |
+`Input event` entries are placeholders until real THEA1200 events are captured. `C64 target key` entries are the intended C64 result for a first-pass symbolic map; positional mapping may intentionally differ after physical-layout testing.
 
-## Open decisions
+| THEA1200 physical key | Input event | C64 target key | Notes |
+|---|---|---|---|
+| A | Unverified: capture physical `A` key event | A | Letter key; verify shifted `A` behavior. |
+| B | Unverified: capture physical `B` key event | B | Letter key. |
+| C | Unverified: capture physical `C` key event | C | Letter key. |
+| D | Unverified: capture physical `D` key event | D | Letter key. |
+| E | Unverified: capture physical `E` key event | E | Letter key. |
+| F | Unverified: capture physical `F` key event | F | Letter key. |
+| G | Unverified: capture physical `G` key event | G | Letter key. |
+| H | Unverified: capture physical `H` key event | H | Letter key. |
+| I | Unverified: capture physical `I` key event | I | Letter key. |
+| J | Unverified: capture physical `J` key event | J | Letter key. |
+| K | Unverified: capture physical `K` key event | K | Letter key. |
+| L | Unverified: capture physical `L` key event | L | Letter key. |
+| M | Unverified: capture physical `M` key event | M | Letter key. |
+| N | Unverified: capture physical `N` key event | N | Letter key. |
+| O | Unverified: capture physical `O` key event | O | Letter key. |
+| P | Unverified: capture physical `P` key event | P | Letter key. |
+| Q | Unverified: capture physical `Q` key event | Q | Letter key. |
+| R | Unverified: capture physical `R` key event | R | Letter key. |
+| S | Unverified: capture physical `S` key event | S | Letter key. |
+| T | Unverified: capture physical `T` key event | T | Letter key. |
+| U | Unverified: capture physical `U` key event | U | Letter key. |
+| V | Unverified: capture physical `V` key event | V | Letter key. |
+| W | Unverified: capture physical `W` key event | W | Letter key. |
+| X | Unverified: capture physical `X` key event | X | Letter key. |
+| Y | Unverified: capture physical `Y` key event | Y | Letter key. |
+| Z | Unverified: capture physical `Z` key event | Z | Letter key. |
+| 0 | Unverified: capture physical `0` key event | 0 | Verify shifted punctuation behavior. |
+| 1 | Unverified: capture physical `1` key event | 1 | Verify shifted punctuation behavior. |
+| 2 | Unverified: capture physical `2` key event | 2 | Verify shifted punctuation behavior. |
+| 3 | Unverified: capture physical `3` key event | 3 | Verify shifted punctuation behavior. |
+| 4 | Unverified: capture physical `4` key event | 4 | Verify shifted punctuation behavior. |
+| 5 | Unverified: capture physical `5` key event | 5 | Verify shifted punctuation behavior. |
+| 6 | Unverified: capture physical `6` key event | 6 | Verify shifted punctuation behavior. |
+| 7 | Unverified: capture physical `7` key event | 7 | Verify shifted punctuation behavior. |
+| 8 | Unverified: capture physical `8` key event | 8 | Verify shifted punctuation behavior. |
+| 9 | Unverified: capture physical `9` key event | 9 | Verify shifted punctuation behavior. |
+| Space | Unverified: capture physical `Space` key event | Space | Required for BASIC and gameplay. |
+| Return / Enter | Unverified: capture physical `Return` key event | RETURN | Required for BASIC command entry. |
+| Backspace / Delete | Unverified: capture physical delete/backspace event | DEL/INST | C64 delete/insert semantics differ from PC backspace. |
+| Tab, if present | Unverified: capture physical `Tab` key event | Candidate: CTRL or no direct C64 key | Do not assign until product hotkey strategy is decided. |
+| Escape, if present | Unverified: capture physical `Escape` key event | Candidate: RUN/STOP or emulator menu | Must not conflict with launcher exit. |
+| Left Shift | Unverified: capture left shift press/release | Left SHIFT | Needed for symbols and shifted function behavior. |
+| Right Shift | Unverified: capture right shift press/release | Right SHIFT | C64 has left/right shift positions; positional mapping may distinguish them. |
+| Shift Lock / Caps Lock, if present | Unverified: capture lock/toggle behavior | SHIFT LOCK or Shift toggle | Verify whether hardware sends press/release, toggle state, or LED state. |
+| Control / CTRL | Unverified: capture physical CTRL event | CTRL | C64 has CTRL key; verify combinations. |
+| Alt / Meta, if present | Unverified: capture physical modifier event | Commodore key candidate | Candidate only; Commodore key must be easy to discover. |
+| Commodore-logo key, if present | Unverified: capture physical logo key event | Commodore key | Preferred if THEA1200 has a dedicated logo/Amiga-style key, but unverified. |
+| `-` / hyphen | Unverified: capture physical hyphen event | `-` | Verify shifted symbol behavior. |
+| `=` / equals | Unverified: capture physical equals event | `=` | Verify C64 equals position. |
+| `+` / plus | Unverified: capture physical plus event | `+` | May be shifted on THEA1200; verify. |
+| `*` / asterisk | Unverified: capture physical asterisk event | `*` | Common in `LOAD"*",8,1`; must be accessible. |
+| `/` / slash | Unverified: capture physical slash event | `/` | Verify shifted `?` behavior if needed. |
+| `,` / comma | Unverified: capture physical comma event | `,` | Needed in BASIC load commands. |
+| `.` / period | Unverified: capture physical period event | `.` | Needed for filenames and BASIC. |
+| `:` / colon | Unverified: capture physical colon event | `:` | C64 has a dedicated colon key; PC positions differ. |
+| `;` / semicolon | Unverified: capture physical semicolon event | `;` | PC/C64 symbolic positions may differ. |
+| `@` | Unverified: capture physical at-sign event or combo | `@` | C64 `@` position differs from many modern layouts. |
+| `£` / pound, if present | Unverified: capture physical pound event or combo | Pound sign | C64 pound key must be verified; may need virtual key. |
+| Up arrow symbol, if present | Unverified: capture physical up-arrow symbol event | C64 up-arrow key | Distinct from cursor up; may not exist on THEA1200. |
+| Left arrow symbol, if present | Unverified: capture physical left-arrow symbol event | C64 left-arrow key | Distinct from cursor left; may not exist on THEA1200. |
+| Home / CLR HOME | Unverified: capture physical home event | CLR/HOME | Verify shifted clear-screen behavior. |
+| Insert, if present | Unverified: capture physical insert event | Shift + DEL/INST or INS action | C64 insert is often shifted delete/insert. |
+| Cursor Up | Unverified: capture physical cursor-up event | Cursor up | C64 cursor up may be shifted cursor up/down depending emulator mapping. |
+| Cursor Down | Unverified: capture physical cursor-down event | Cursor down | C64 physical layout uses up/down pair; verify emulator target. |
+| Cursor Left | Unverified: capture physical cursor-left event | Cursor left | C64 physical layout uses left/right pair; verify emulator target. |
+| Cursor Right | Unverified: capture physical cursor-right event | Cursor right | C64 physical layout uses left/right pair; verify emulator target. |
+| F1 | Unverified: capture physical F1 event | F1 | C64 unshifted function key. |
+| F2 | Unverified: capture physical F2 event | Shift + F1 or F2 action | C64 F2 is typically shifted F1 behavior; verify emulator support. |
+| F3 | Unverified: capture physical F3 event | F3 | C64 unshifted function key. |
+| F4 | Unverified: capture physical F4 event | Shift + F3 or F4 action | C64 F4 is typically shifted F3 behavior. |
+| F5 | Unverified: capture physical F5 event | F5 | C64 unshifted function key. |
+| F6 | Unverified: capture physical F6 event | Shift + F5 or F6 action | C64 F6 is typically shifted F5 behavior. |
+| F7 | Unverified: capture physical F7 event | F7 | C64 unshifted function key. |
+| F8 | Unverified: capture physical F8 event | Shift + F7 or F8 action | C64 F8 is typically shifted F7 behavior. |
+| RUN/STOP key, if present | Unverified: capture dedicated RUN/STOP event | RUN/STOP | Preferred mapping if hardware has a matching key. |
+| Stop / Break / Esc fallback | Unverified: capture candidate physical event | RUN/STOP candidate | Fallback only; avoid conflict with launcher/emulator menu. |
+| RESTORE key, if present | Unverified: capture dedicated RESTORE event | RESTORE/NMI action | RESTORE may require emulator action, not normal keymap. |
+| Reset / Menu fallback | Unverified: capture candidate physical event | RESTORE candidate | Dangerous if it conflicts with system reset; validate carefully. |
+| Joystick D-pad up | Unverified: capture controller event | Joystick up | Target port 2 by default only after game tests validate. |
+| Joystick D-pad down | Unverified: capture controller event | Joystick down | Verify dead zones/repeat. |
+| Joystick D-pad left | Unverified: capture controller event | Joystick left | Verify port assignment. |
+| Joystick D-pad right | Unverified: capture controller event | Joystick right | Verify port assignment. |
+| Primary fire button | Unverified: capture controller event | Joystick fire | Must not collide with menu select behavior inside emulator. |
+| Secondary/menu button | Unverified: capture controller event | Emulator menu or port swap candidate | Must be product-defined after launcher behavior is known. |
 
-- Whether to use symbolic or positional keyboard mapping.
-- Whether to expose a virtual keyboard overlay.
-- How to map THEA1200 gamepad buttons beyond fire, start, select, and menu.
-- How to provide disk-swap and tape controls without colliding with C64 keys.
+## Practical mapping decisions still open
+
+- Whether the first release should default to symbolic mapping for user-friendly typing or positional mapping for C64 layout fidelity.
+- Whether RESTORE is exposed as a dedicated hotkey, menu item, or unmapped advanced action.
+- Whether SHIFT LOCK should be a true toggle, a held-shift emulation, or omitted.
+- Which THEA1200 key should represent Commodore if no dedicated physical key exists.
+- Whether shifted function keys should be generated by Shift + F1/F3/F5/F7 or by physical F2/F4/F6/F8.
+- Whether the launcher or emulator reserves Escape/Menu/Function keys.
 
 ## Current conclusion
 
-Keyboard mapping is a major feasibility risk because it strongly affects usability and cannot be finalized without emulator syntax and hardware input evidence. The first prototype should prioritize a minimal BASIC typing test plus one joystick game test before expanding the mapping.
+Keyboard mapping is a primary feasibility risk. A real mapping cannot be finalized until THEA1200 physical input events and the selected VICE keyboard configuration mechanism are verified.

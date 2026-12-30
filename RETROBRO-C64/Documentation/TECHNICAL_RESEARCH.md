@@ -2,76 +2,88 @@
 
 ## Purpose
 
-This document records the initial technical feasibility research for a Retrobro Commodore 64 package intended for THEA1200. It is deliberately scoped to safe inspection and planning only: no unknown binaries, installers, or scripts were executed, and no original reference packages were modified.
+This document records technical feasibility research for a Retrobro Commodore 64 USB product intended for THEA1200. It is deliberately scoped to safe inspection and planning only: no unknown binaries, installers, emulators, launcher scripts, or reference packages were executed, and no original reference files were modified.
 
 ## Verified local evidence
 
-- The current repository is a Git repository on branch `main` before this work began, with remote `github.com/markessen73-sys/Test`.
-- The root `README.md` describes an unrelated GitHub Pages project named "Mickey's Boxing Gym" and lists browser play links, not Retrobro, THEA1200, Pandory, or C64 material.
-- Workspace searches found no pre-existing files or directories matching `RETROBRO`, `A1200`, `THEA`, or `Pandory` before this documentation was created.
-- No local emulator binaries, Pandory packages, THEA1200 firmware dumps, USB package templates, Kickstart ROMs, C64 ROMs, disk/tape images, manuals, or prior Retrobro C64 build artifacts were present in the inspected checkout.
-- The requested project root and folders were missing and have now been created under `RETROBRO-C64/`.
+- The current checkout is `github.com/markessen73-sys/Test`.
+- The root `README.md` describes an unrelated GitHub Pages project named "Mickey's Boxing Gym" and browser play links, not Retrobro, THEA1200, Pandory, C64 emulation, or a USB package.
+- Before the first Retrobro documentation commit, local searches found no pre-existing files or directories matching `RETROBRO`, `A1200`, `THEA`, or `Pandory`.
+- No local emulator binaries, Pandory packages, THEA1200 firmware dumps, USB package templates, C64 ROMs, disk/tape images, manuals, keyboard maps, or prior Retrobro C64 build artifacts were present in the inspected checkout.
+- `RETROBRO-C64/Reference/` is currently a placeholder for future supplied materials; no reference package has been supplied or inspected in this repository.
+- The requested project folders now exist under `RETROBRO-C64/`: `Reference`, `Development`, `USB_Build`, `Testing`, and `Documentation`.
+
+## Corrected hardware position
+
+The project must treat THEA1200 as its own target until reliable evidence proves otherwise. This documentation must not equate THEA1200 with THEA500 Mini, THEC64, or any other mini-console platform, and must not assume shared hardware, firmware, operating system, launcher, USB layout, controller stack, or emulator compatibility.
+
+Reliable THEA1200 facts still needed:
+
+- Exact retail/development hardware identity.
+- CPU architecture and ABI.
+- Operating system and userspace runtime.
+- Supported USB filesystems and mount behavior.
+- Launcher discovery and execution model.
+- Physical keyboard event model.
+- Controller and joystick input stack.
+- Supported graphics/audio APIs.
+- Any vendor constraints around executable loading.
 
 ## Assumptions to validate
 
-- `THEA1200` refers to a THEA500/A500 Mini-family target or compatible THEC64/THEA-style Linux-based mini console environment that can launch software from USB.
-- `Retrobro C64` means a USB-delivered C64 launcher/emulation bundle with menu assets, emulator configuration, keyboard/controller mapping, and game media supplied separately.
-- `Pandory` refers to the community Pandory/Pandory500-style USB launcher/mod environment for THEA500 Mini-class devices.
-- The target device is not expected to be permanently modified; the preferred approach is a removable USB build.
+- `Retrobro C64` means a removable USB-delivered C64 experience containing launcher metadata, emulator configuration, keyboard/controller mapping, and user-supplied legal media.
+- USB independence is a primary product goal: the target should run from removable storage without requiring destructive internal storage changes.
+- A final installer must not be designed until a proven launch method exists on THEA1200 hardware or a verified matching target environment.
+- Any Pandory involvement is unproven unless a THEA1200-compatible Pandory package or documentation is supplied.
 
 ## Feasibility summary
 
-A Retrobro C64 package appears technically feasible as a research and prototype project, but not buildable from this checkout alone. The repository currently lacks the required reference packages, emulator binaries, device-specific launcher examples, and test hardware evidence. The safest path is to treat this as a documentation and prototyping milestone until the missing references are supplied.
-
-The likely implementation shape is:
-
-1. Build a USB folder structure that the target launcher recognizes.
-2. Include or reference a C64 emulator that runs on the target device CPU/OS.
-3. Configure launch scripts or metadata so C64 content appears as selectable entries.
-4. Provide keyboard and controller mapping suitable for THEA1200 input devices.
-5. Test on real target hardware using non-destructive USB boot/launch methods.
+A Retrobro C64 USB product is plausible as a research target, but it is not buildable or certifiable from this checkout alone. The dominant blocker is missing evidence, not repository implementation complexity. The project needs target reference material, a proven USB launch method, a verified emulator runtime, and input tests before installer or release packaging work can begin.
 
 ## Candidate technical architecture
 
 ```text
 RETROBRO-C64/
-  Reference/       # Original packages, manuals, launcher examples; not modified
-  Development/     # Working configs, scripts, manifests, mapping drafts
-  USB_Build/       # Staged USB filesystem; should remain rebuildable
-  Testing/         # Test matrix, logs, screenshots, user acceptance notes
+  Reference/       # Supplied original packages/manuals; keep unchanged
+  Development/     # Working configs, launcher notes, mapping drafts
+  USB_Build/       # Rebuildable staged USB filesystem, not a final installer
+  Testing/         # Test matrix, logs, screenshots, hardware notes
   Documentation/   # Research and milestone documentation
 ```
 
-The final USB package should be generated from material in `Development/` and externally supplied legal assets, not by hand-editing original files in `Reference/`.
+Reference packages should be copied into `Reference/` unchanged, hashed, and inspected only as evidence. Derived working files should live in `Development/` or `USB_Build/`.
 
 ## Core dependencies
 
-| Dependency | Status in checkout | Notes |
+| Dependency | Local status | Why it matters |
 |---|---:|---|
-| THEA1200 / THEA500 Mini reference package | Missing | Needed to confirm exact USB launch conventions and supported binaries. |
-| Pandory reference package | Missing | Needed to inspect launcher hooks, folder names, metadata, and supported emulators. |
-| C64 emulator binary for target CPU/OS | Missing | VICE is the likely technical baseline, but a target-compatible build must be verified. |
-| Legal C64 ROM assets | Missing | Required by many emulator configurations; licensing must be confirmed. |
-| C64 test content | Missing | Needed for keyboard, joystick, disk, tape, and save-state validation. |
-| Real THEA1200 hardware or captured environment | Missing | Required before claiming compatibility. |
+| THEA1200 hardware documentation or dumps | Missing | Required before claiming runtime, launcher, or input compatibility. |
+| Proven THEA1200 USB launch method | Missing | Required before designing any installer or product packaging. |
+| Pandory package/documentation for THEA1200, if applicable | Missing | Pandory cannot be assumed to support THEA1200. |
+| Target-compatible C64 emulator | Missing | Needed for video/audio/input/media testing. |
+| VICE keyboard configuration reference for selected build | Missing | Required to generate a real keyboard map. |
+| Legal C64 ROM/test media plan | Missing | Required for compliant testing and distribution decisions. |
+| Real hardware test evidence | Missing | Required before compatibility claims. |
 
 ## Recommended proof-of-concept stages
 
-1. **Reference intake**: copy supplied reference archives/packages into `RETROBRO-C64/Reference/` unchanged, record hashes, and inspect only by extraction into a separate working area.
-2. **Launcher discovery**: document Pandory/THEA launch entry format, required USB paths, executable permissions, and environment variables.
-3. **Emulator smoke test**: identify a known-good C64 emulator binary for the target and run it only in a controlled environment or on test hardware.
-4. **Input mapping test**: validate joystick directions, fire buttons, virtual keyboard access, and THEA1200 keyboard behavior.
-5. **USB prototype**: stage a minimal single-title USB build under `USB_Build/` with reproducible notes.
-6. **Hardware verification**: test boot, launch, exit, save/load, and power-cycle behavior on the actual target.
+1. **Reference intake**: place supplied materials in `RETROBRO-C64/Reference/` unchanged, record hashes, and catalogue what is actually present.
+2. **Hardware identification**: establish THEA1200 CPU/OS/ABI/input stack from reliable source material or hardware inspection.
+3. **USB launch proof**: demonstrate a minimal benign executable or known-safe launcher entry from USB on THEA1200 before any installer design.
+4. **Emulator evaluation**: compare standalone VICE `x64`/`x64sc` and VICE libretro using the proven launch method and known runtime constraints.
+5. **Keyboard/input validation**: capture physical key events, choose symbolic or positional VICE mapping, and test C64 matrix-sensitive keys.
+6. **USB prototype**: stage a minimal, reproducible USB build under `USB_Build/` after launch and emulator feasibility are proven.
+7. **Hardware verification**: validate launch, exit, input, audio/video, persistence, and power-cycle behavior on actual target hardware.
 
 ## Non-goals for this milestone
 
 - Building a final installer.
-- Executing unknown project binaries or launcher scripts.
+- Building or running an emulator.
+- Executing unknown binaries or launcher scripts.
 - Modifying supplied reference packages.
-- Bundling copyrighted ROMs or game images.
-- Claiming confirmed THEA1200 compatibility without target hardware tests.
+- Claiming THEA1200 compatibility without target evidence.
+- Assuming THEA1200 shares hardware, firmware, launcher, or USB behavior with any other device.
 
 ## Current conclusion
 
-The project is feasible enough to proceed to reference intake and prototype planning, but blocked from implementation by missing target references and emulator assets. The next milestone should gather the missing packages, hash and catalogue them, then update these documents with evidence from those files.
+The project should remain in research and evidence-gathering mode. The next decisive milestone is a proven THEA1200 USB launch path; until that exists, emulator packaging and installer design would be speculative.

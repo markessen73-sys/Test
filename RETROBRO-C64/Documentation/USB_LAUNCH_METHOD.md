@@ -2,78 +2,77 @@
 
 ## Scope
 
-This document proposes a safe USB launch strategy for Retrobro C64 on THEA1200 while clearly separating confirmed local facts from assumptions.
+This document defines the USB launch research needed for Retrobro C64 on THEA1200. It does not specify a final installer or claim a verified launch path.
 
 ## Verified local evidence
 
-- No existing USB build, THEA1200 USB package, Pandory USB layout, or launcher manifest was present in the checkout before this documentation was created.
-- `RETROBRO-C64/USB_Build/` has been created as the staging location for future USB content.
-- No final installer has been built in this milestone.
+- No existing USB build, THEA1200 USB package, Pandory USB layout, launcher manifest, or executable payload was present before this documentation work.
+- `RETROBRO-C64/USB_Build/` exists as a staging location for future rebuildable USB content.
+- No final installer has been built.
+- No reference package has been supplied or inspected locally.
 
-## Assumptions to validate
+## Corrected position: USB independence first
 
-- The target launcher can discover and run software from USB media.
-- A removable USB package is preferred over modifying internal storage.
-- The USB device must use a target-supported filesystem such as FAT32 or exFAT.
-- A launcher entry can call a wrapper script or executable with emulator arguments.
+The product goal should be USB independence: Retrobro C64 should run from removable USB media without requiring destructive modifications to THEA1200 internal storage. However, the exact mechanism is unknown. A proven THEA1200 launch method is a prerequisite for installer design.
 
-## Proposed staged layout
+## Unknowns to resolve before packaging
 
-The following is a working proposal, not a verified THEA1200/Pandory requirement:
+| Topic | Current status | Required evidence |
+|---|---:|---|
+| USB filesystem | Unknown | THEA1200 docs or hardware test. |
+| Volume label / partition rules | Unknown | THEA1200 docs or hardware test. |
+| Mount path | Unknown | Runtime observation or launcher docs. |
+| Entry discovery | Unknown | Launcher manifest/folder convention evidence. |
+| Native executable support | Unknown | Safe proof-of-launch test. |
+| Script support | Unknown | Verified shell/runtime behavior. |
+| Executable permissions | Unknown | Filesystem and launcher behavior test. |
+| Write persistence | Unknown | Save/config write and reboot test. |
+
+## Proposed research-only staged layout
+
+This is a project workspace convention, not a verified THEA1200 USB format:
 
 ```text
 RETROBRO-C64/USB_Build/
   retrobro-c64/
-    launcher/          # Metadata/artwork once launcher format is known
-    emulator/          # Target-compatible emulator binary and runtime deps
-    config/            # Emulator and input configuration
-    games/             # User-supplied legal C64 content
-    saves/             # Writable save/snapshot area
-    logs/              # Optional diagnostic logs during testing
+    launcher/          # Placeholder for verified metadata once known
+    emulator/          # Placeholder for selected target-compatible emulator
+    config/            # Placeholder for emulator/input config
+    games/             # Placeholder for user-supplied legal C64 content
+    saves/             # Placeholder for writable save/snapshot testing
+    logs/              # Placeholder for optional bounded diagnostic logs
 ```
 
-If Pandory specifies different names or hierarchy, its verified convention should replace this proposal.
+If THEA1200 or a supported launcher requires different paths, those verified paths should replace this proposal.
 
-## Launch flow hypothesis
+## Launch proof sequence
 
-1. THEA1200 mounts the USB device.
-2. Pandory or the stock launcher discovers a Retrobro C64 entry.
-3. Launcher invokes a wrapper with a known working directory.
-4. Wrapper sets emulator config path, save path, video mode, audio backend, and input map.
-5. Wrapper starts the emulator with a selected disk/tape/cartridge image.
-6. Emulator exits, wrapper performs cleanup if needed, and control returns to launcher.
+1. Identify the documented or observed way THEA1200 loads external USB content.
+2. Prepare a minimal non-destructive USB test using only known-safe, auditable content.
+3. Prove launch and return/exit behavior before introducing emulator complexity.
+4. Document exact filesystem, folder, metadata, permission, and path requirements.
+5. Only after launch proof, evaluate standalone VICE and VICE libretro packaging.
+6. Only after emulator and input proof, design an installer or user-facing package.
 
-## Wrapper requirements
+## Wrapper requirements after launch proof
 
-A future wrapper should be minimal and auditable:
+A future wrapper, if the launch method supports one, should:
 
-- Use absolute paths derived from the mounted USB path where possible.
-- Avoid modifying `Reference/` files.
-- Keep logs optional and bounded in size.
-- Fail visibly if emulator binary, config, or game image is missing.
-- Preserve save data in a dedicated writable folder.
+- Resolve paths from the actual USB mount point.
+- Keep reference files immutable.
+- Redirect emulator config and saves to writable USB folders.
 - Avoid destructive filesystem operations.
-
-## USB media preparation checklist
-
-To be completed after reference-package verification:
-
-- [ ] Confirm supported filesystem and partition table.
-- [ ] Confirm whether volume label matters.
-- [ ] Confirm root folder names.
-- [ ] Confirm launcher metadata requirements.
-- [ ] Confirm executable permission preservation requirements.
-- [ ] Confirm whether symlinks are supported.
-- [ ] Confirm maximum path length and character constraints.
-- [ ] Confirm write permissions for saves/configuration.
+- Fail clearly when emulator, media, config, or runtime dependencies are missing.
+- Avoid long-running log growth.
+- Exit predictably back to the launcher or document recovery behavior.
 
 ## Blockers
 
-- Missing Pandory package or official USB layout documentation.
-- Missing THEA1200-specific USB behavior evidence.
-- Missing target-compatible emulator binary.
-- Missing test hardware or captured logs.
+- No verified THEA1200 USB launch method.
+- No THEA1200-specific reference package or hardware logs.
+- No target-compatible emulator binary/source selected.
+- No captured keyboard/controller event data.
 
 ## Current conclusion
 
-The USB launch method should remain a documented hypothesis until Pandory/THEA1200 reference material is supplied. `USB_Build/` is ready as a staging area, but it intentionally contains no final installer or executable payload in this milestone.
+USB staging can be organized in the repository, but product packaging must wait. A proven THEA1200 USB launch method is the gating item before installer design.

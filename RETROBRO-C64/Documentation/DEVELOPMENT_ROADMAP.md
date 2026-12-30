@@ -16,12 +16,12 @@ Deliverables:
 
 - Store original reference packages under `RETROBRO-C64/Reference/` unchanged.
 - Record filenames, sizes, hashes, provenance, and licensing notes.
-- Identify target hardware, firmware/package versions, and Pandory version.
+- Identify target hardware, firmware/package versions, and Pandory version only if Pandory is actually supplied and THEA1200 support is evidenced.
 - Update `PANDORY_ANALYSIS.md` and `THEA1200_COMPATIBILITY.md` with verified paths and formats.
 
 Gate:
 
-- Reference package structure and USB launcher convention are documented from local evidence.
+- THEA1200-specific reference structure and USB launcher convention are documented from local evidence.
 
 ## Milestone 2 - Emulator selection
 
@@ -56,7 +56,7 @@ Deliverables:
 - Draft C64 keyboard map.
 - Draft joystick/gamepad map with port swap behavior.
 - Define virtual keyboard or hotkey strategy if supported.
-- Create test cases under `RETROBRO-C64/Testing/`.
+- Create test cases under `RETROBRO-C64/Testing/` and maintain `Documentation/C64_KEYBOARD_TEST_PLAN.md`.
 
 Gate:
 
@@ -66,14 +66,14 @@ Gate:
 
 Deliverables:
 
-- Stage a minimal USB build under `RETROBRO-C64/USB_Build/`.
+- Stage a minimal USB build under `RETROBRO-C64/USB_Build/` only after a THEA1200 USB launch method is proven.
 - Include only legal, redistributable content or documented placeholders.
 - Record exact build steps.
-- Do not create a final installer until hardware smoke testing succeeds.
+- Do not design or create a final installer until THEA1200 USB launch and hardware smoke testing succeed.
 
 Gate:
 
-- USB media is recognized and launcher entry appears on target hardware.
+- USB media is recognized and a verified launch entry or equivalent proven method works on target hardware.
 
 ## Milestone 6 - Hardware validation
 
@@ -102,7 +102,7 @@ Gate:
 
 ## Current blockers
 
-- Missing Pandory/THEA1200 reference package.
+- Missing THEA1200-specific reference package or launch documentation; Pandory is relevant only if THEA1200 support is proven.
 - Missing emulator binary/source and license review.
 - Missing legal C64 test media/ROM strategy.
 - Missing target hardware test evidence.
