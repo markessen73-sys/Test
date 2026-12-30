@@ -43,3 +43,17 @@ This document tracks current technical risks for Retrobro C64 on THEA1200 based 
 ## Current conclusion
 
 The dominant risk is not code complexity; it is missing verified target evidence. The project should not proceed to final installer work until a proven THEA1200 USB launch method, emulator choice, and hardware smoke test are complete.
+
+
+## Risk register update after Pandory1200 file intake — 30 December 2026
+
+The launch-path risk has changed: HDF boot files now provide a file-evidenced launch route from the THEA1200 menu through `host-rum-busybox` / `Pandory-Mode` into a SquashFS Linux runtime. This reduces uncertainty about whether an external application mode exists.
+
+The gating risk is now the missing shared runtime `Pandory/.fs/pandory.sqxz`. Until inspected, the project cannot confirm VICE executable presence/version, architecture/ABI, dependencies, graphics/audio support, input behavior, or session cleanup. The HDFs require an HDF runtime v3 marker and session script.
+
+Additional risks:
+- Supplied README's firmware compatibility note is only 1.0.0–1.0.5; do not assume later firmware works.
+- Supplied README specifies MBR/exFAT; validate on target hardware before preparing USB media.
+- The reference path is mixed-case `Retrobro-C64`; Linux path case matters.
+- The repository is public; confirm rights before publicly distributing any proprietary Pandory images/files.
+- Keyboard event mapping remains unverified; SDL controller DB is not a keyboard map.
