@@ -254,3 +254,11 @@ The British keyboard setting has also already been confirmed to persist across a
 This confirms the tested VICE keyboard configuration persists across a complete THEA1200 power cycle when the USB remains inserted. This is stronger than the previously recorded normal VICE relaunch persistence test.
 
 The result applies to the tested setup and saved setting. It does not yet establish persistence for every VICE resource or all future app versions.
+## Accurate VICE keyboard and audio smoke test — 30 December 2026
+
+**User-reported result: PASS for the guided smoke test.**
+- The user launched **Start VICE (C64 Accurate)**.
+- The user completed the prompted checks (launch, typing, sound and exit to the THEA1200 menu).
+- The user changed the Accurate-mode keyboard mapping to British (UK).
+
+This records a positive basic smoke-test result for the `x64sc` path. The user did not report a separate power-cycle persistence check for the Accurate-mode configuration. Do not treat this as full keyboard acceptance or a performance benchmark.
