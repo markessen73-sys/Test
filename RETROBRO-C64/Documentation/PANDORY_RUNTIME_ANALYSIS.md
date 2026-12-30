@@ -185,3 +185,8 @@ The exit result confirms the expected return path works in this tested setup. It
 The user reports hearing the expected electronic tone from the VICE C64 sound test. This is a live, user-reported pass for audible SID audio output on the tested THEA1200 setup.
 
 The user also reports a BASIC syntax error during the test sequence. The exact offending line and timing were not supplied, so the syntax error is recorded separately as an unresolved test-script/input anomaly. It does not negate the positive audio result. No independent recording or log was supplied.
+## Live Escape RUN/STOP and joystick polling result — 30 December 2026
+
+The user reports that the joystick-polling BASIC program runs and that Escape on the THEA1200 keyboard works as the C64 RUN/STOP action.
+
+This confirms a useful C64 special-key mapping in the tested setup. It does not, by itself, confirm each joystick direction or fire button: the user has not explicitly reported the displayed joystick values changing for each input. Individual controller inputs remain to be verified.
