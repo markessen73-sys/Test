@@ -167,3 +167,34 @@ The `gamecontrollerdb.txt` file remains an SDL game-controller database, not a k
 ## VICE.app keyboard-related evidence — 30 December 2026
 
 Read-only `Vice.app` inspection found no bundled VICE keymap files. `AppRun` creates per-mode config files at `$XDG_CONFIG_HOME/$mode.vicerc` and initializes them only with `ConfigVersion=3.10`. It changes the VICE menu key from missing F12 to F10 (`-menukey 1073741891`) unless a user/custom setting already exists. This is useful product evidence, but it is not a THEA1200 physical keyboard map. Physical key events and C64 special keys still require hardware capture through SDL/VICE.
+## VICE 3.10 UK SDL keymap evidence — 30 December 2026
+
+The supplied vice-3.10.tar.gz contains two C64-specific UK SDL keymaps:
+- vice-3.10/data/C64/sdl_sym_uk.vkm
+- vice-3.10/data/C64/sdl_pos_uk.vkm
+
+VICE 3.10 documentation distinguishes the modes as follows:
+
+- **Symbolic mapping** aims to produce the character printed on the host key. It is generally easier for typing when the user is accustomed to the host keyboard layout. VICE documents limitations involving virtual shift/de-shift behavior and keys that may not be accessible.
+- **Positional mapping** maps keys to their physical positions on the emulated keyboard where possible. VICE recommends it for games and programs that depend on key positions and modifier combinations. It is less intuitive for users unfamiliar with the original C64 layout.
+
+The VICE source and manual document these options:
+- -keymap 0: symbolic map.
+- -keymap 1: positional map.
+- -keymap 2: user symbolic map.
+- -keymap 3: user positional map.
+- -keyboardmapping 1: British host keyboard layout.
+- -symkeymap <file> / -poskeymap <file>: select user-defined map files.
+
+VICE constructs the SDL C64 map filename from the selected keymap mode and host layout. For British layout, this resolves to sdl_sym_uk.vkm or sdl_pos_uk.vkm. This is preferable to writing a new map until both built-in candidates have been tested.
+
+The inspected THEA1200 VICE AppRun did not explicitly select British layout, and the initial per-mode config files did not contain keyboard settings. The default must therefore not be assumed to be UK. Test with British host mapping selected (-keyboardmapping 1 or the equivalent saved VICE resource) and compare symbolic against positional mode.
+
+### Recommended first-pass test order
+
+1. Test UK symbolic mapping first for BASIC typing and punctuation.
+2. Test UK positional mapping for games and for correct Shift/Control/Commodore behavior.
+3. Compare Return, Delete/Insert, cursor keys, pound sign, @, *, quotation marks, colon, semicolon, shifted digits, F1–F8, Commodore, RUN/STOP and RESTORE.
+4. Record which host physical keys generate each event on THEA1200. The keymap files describe VICE's expected SDL keysyms; they do not prove the THEA1200 sends those events.
+
+Do not treat the presence of UK maps in the archive as proof they are selected or that the THEA1200 physical keyboard matches them. Hardware testing remains mandatory.
