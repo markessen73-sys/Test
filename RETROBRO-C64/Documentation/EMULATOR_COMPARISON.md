@@ -232,3 +232,12 @@ Remaining unknowns after this inspection:
 - Physical THEA1200 keyboard event values and whether VICE receives every needed key through SDL.
 - Actual C64 BASIC typing, joystick, audio/video performance, and clean return behavior on hardware.
 - Whether distribution of the VICE data archive and any ROM/data payload is allowed for the intended Retrobro package.
+## Live comparison update: standard and accurate standalone VICE both tested — 30 December 2026
+
+The user reports completing the guided live test of the **Start VICE (C64 Accurate)** entry after previously testing **Start VICE (C64)**. The reported Accurate-mode test sequence was completed and the keyboard mapping was changed to British (UK).
+
+This provides a live user-reported pass for the Accurate VICE launcher in the tested setup. The preceding standard C64 entry was also confirmed to launch and return to the THEA1200 menu. Both standalone launch modes are therefore now positively tested at basic functional level.
+
+The practical results reported across the two modes include launch, keyboard operation, sound and clean return to the THEA1200 menu. The user has selected British (UK) keyboard mapping in Accurate mode; persistence across a complete console power cycle has been explicitly confirmed for the earlier tested VICE configuration, but should not be assumed for Accurate mode unless rechecked there.
+
+No controlled performance comparison has been performed between x64 and x64sc. The Accurate build may be more demanding, but frame rate, latency, compatibility with games and long-session stability have not been measured. VICE libretro remains untested.
