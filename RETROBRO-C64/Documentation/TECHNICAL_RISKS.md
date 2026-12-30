@@ -128,3 +128,8 @@ A BASIC syntax error also occurred during the test sequence. Its source is unkno
 The user confirms that Escape on the THEA1200 keyboard triggers C64 RUN/STOP. This reduces the special-key mapping risk for that function in the tested setup.
 
 The joystick polling BASIC program also runs, but individual direction and fire responses have not been explicitly confirmed. Keep joystick mapping as partially tested until up/down/left/right/fire have each been observed.
+## Joystick risk reduced after live input test — 30 December 2026
+
+The user confirms that joystick polling values change when operating the controller. This reduces the basic controller passthrough risk for the tested VICE setup: joystick input is reaching the emulated C64 port.
+
+Do not overgeneralize this to every game or every controller model. Game-specific fire-button expectations, joystick port selection and button behavior may still require compatibility checks. Save persistence, audio stability and power-cycle behavior remain separate risks.
