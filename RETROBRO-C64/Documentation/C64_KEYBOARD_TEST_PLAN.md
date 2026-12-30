@@ -114,3 +114,57 @@ The runtime includes SDL2/SDL3 and ALSA components, but does not contain the VIC
 ## VICE.app-specific test additions — 30 December 2026
 
 Because `AppRun` defaults the VICE menu key to F10 when F12 is absent, the keyboard test must verify that F10 opens the VICE menu and does not conflict with C64 function-key use. Test both `x64` and `x64sc`, confirm their separate `$mode.vicerc` files are created, and check whether any manually selected VICE keymap option persists across relaunch.
+## VICE 3.10 UK layout and first-run data test — 30 December 2026
+
+### Before launching
+
+On the test USB, the VICE app and its data archive must be siblings:
+
+    Pandory/.Apps/Vice/
+        Vice.app
+        vice-3.10.tar.gz
+
+The launcher/runtime files remain in their original Pandory USB locations. The repository's reference path for the archive is not the runtime path.
+
+### First-run data import
+
+1. Launch the existing Start VICE (C64).hdf entry from the Pandory menu.
+2. Confirm the first-run setup locates vice-3.10.tar.gz and validates the required data manifest.
+3. Confirm the 474 required data entries validate and are imported into the USB-resident VICE data directory.
+4. Exit normally, safely eject the USB, reconnect it to a PC and confirm the imported data and config files persist.
+5. Record the exact on-screen message and any log/error output if validation or import fails. Do not delete the source archive until a successful import and repeat launch are confirmed.
+
+The VICE app's setup validator has not yet been run; these are acceptance steps, not a claim that import has succeeded.
+
+### Keyboard layout tests
+
+VICE 3.10 supports British host mapping via -keyboardmapping 1, symbolic mode via -keymap 0, and positional mode via -keymap 1. The app's inspected initial config did not explicitly set British mapping.
+
+Test in this order:
+1. British symbolic: British host mapping and keymap index 0.
+2. British positional: British host mapping and keymap index 1.
+3. Compare the same BASIC typing and special-key script in both modes.
+4. Test a game or keyboard-driven demo to compare modifier and positional behavior.
+
+Record the actual VICE config resource/command line used for each run. Do not modify the shipped AppRun until it has been established how the wrapper forwards emulator options and how config changes persist on USB.
+
+### Minimum BASIC input script
+
+At the READY prompt, type and run a sequence that exercises letters, digits, punctuation and command entry, for example:
+
+    PRINT "RETROBRO C64"
+    PRINT 12345
+    LOAD"*",8,1
+
+Check the screen output and test RETURN, DEL/INST, cursor keys, left/right SHIFT, CTRL, Commodore, RUN/STOP, RESTORE and F1–F8 separately. Use a known-good test disk/game for LOAD behavior; the command above is a keyboard-entry test and does not assert that a disk image is attached.
+
+### Acceptance evidence
+
+Capture:
+- Firmware version and USB filesystem/partition details.
+- Successful VICE first-run data import and resulting USB data path.
+- VICE mode used (x64 or x64sc), VICE config file and keyboard mapping settings.
+- Photo/video of the BASIC screen and typed output.
+- Pass/fail for each special key, sound, joystick, save persistence and return to the original menu.
+
+No physical THEA1200 launch or input test has been completed yet.
