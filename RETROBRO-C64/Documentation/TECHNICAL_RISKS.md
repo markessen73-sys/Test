@@ -57,3 +57,12 @@ Additional risks:
 - The reference path is mixed-case `Retrobro-C64`; Linux path case matters.
 - The repository is public; confirm rights before publicly distributing any proprietary Pandory images/files.
 - Keyboard event mapping remains unverified; SDL controller DB is not a keyboard map.
+
+
+## Pandory Linux runtime inspection update — 30 December 2026
+
+The previously high-level unknown launch mechanism has been reduced by inspection of the supplied SquashFS runtime. HDF launch, USB mount handling, app dispatch and session cleanup are now source-evidenced.
+
+The primary current blocker is the separate VICE AppDir at `Pandory/.Apps/Vice/Vice.app`, which is referenced by the runtime but absent from the current uploaded reference tree. Until inspected, VICE version, executable ABI, shared-library dependencies, SDL linkage, keyboard handling and redistribution licence remain unknown.
+
+SDL2/SDL3 and ALSA support components are present in the runtime, but do not prove that the VICE bundle will start, display correctly, accept the THEA1200 keyboard, produce sound or exit cleanly on hardware. No physical target testing has been performed.
