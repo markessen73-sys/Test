@@ -149,3 +149,10 @@ Important exceptions:
 ## Current conclusion
 
 Keyboard mapping is a primary feasibility risk. A real mapping cannot be finalized until THEA1200 physical input events and the selected VICE keyboard configuration mechanism are verified.
+
+
+## Pandory1200 controller/input evidence update — 30 December 2026
+
+The uploaded `gamecontrollerdb.txt` is an SDL GameControllerDB 2.0.16 database with 2,307 non-empty lines. It supplies game-controller mappings, including some Retro Games branded THEC64 controller entries. It does not contain a THEA1200 physical keyboard map, THEA1200 keyboard scancodes, or VICE symbolic/positional key assignments.
+
+The supplied Amiberry CFG files contain joystick/mouse mapping fields, but all 37 files are byte-identical and they are UAE/Amiberry settings, not VICE keyboard configuration. Do not treat them as evidence of C64 key mapping. Actual THEA1200 keyboard events and C64 special-key behavior still require capture on hardware.
