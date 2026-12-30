@@ -103,3 +103,10 @@ Not run. The repository has no THEA1200 hardware evidence, emulator build, VICE 
 The supplied HDF package includes working-intent entries named `Start VICE (C64)` and `Start VICE (C64 Accurate)`, corresponding to mode descriptors `vice-x64` and `vice-x64sc`. These are valuable candidate paths for the BASIC keyboard test. The shared runtime required by the HDFs is not yet present in the uploaded tree, so do not treat the launch path as hardware-verified.
 
 The SDL GameControllerDB file is for gamepads, not keyboard events. The keyboard test plan remains unchanged: capture the actual THEA1200 physical key events before filling any mapping values. First test should boot C64 BASIC and cover letters, numbers, punctuation, Shift, Return, Delete/Insert, cursor keys, F1–F8, Commodore, RUN/STOP, RESTORE and joystick behavior.
+
+
+## Pandory runtime and launch prerequisites — 30 December 2026
+
+The supplied HDF launchers expose two C64 entry points: `vice-x64` and `vice-x64sc`. The shared runtime dispatches those modes to `Pandory/.Apps/Vice/Vice.app` with arguments `x64` and `x64sc` respectively. This gives us known first test targets once the VICE AppDir is available.
+
+The runtime includes SDL2/SDL3 and ALSA components, but does not contain the VICE AppDir or the physical THEA1200 keyboard map. Before the BASIC keyboard test, inspect `Vice.app` for its AppRun, binary architecture, libraries and keyboard configuration. Then perform the existing test plan on actual hardware. No input mapping should be marked verified based solely on SDL library presence.
