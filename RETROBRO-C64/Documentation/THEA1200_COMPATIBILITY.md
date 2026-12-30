@@ -59,3 +59,14 @@ This document records what is and is not known about THEA1200 compatibility for 
 ## Current conclusion
 
 Compatibility is unverified. The only reliable local conclusion is that evidence is missing and must be gathered before compatibility, launcher, or installer claims are made.
+
+
+## Pandory1200 reference package intake — 30 December 2026
+
+The uploaded reference directory contains THEA1200-specific launcher entries. Its included README identifies Pandory1200 for THEA1200 and states testing on firmware 1.0.0–1.0.5, with an MBR/exFAT USB stick and a requirement to copy the Pandory tree at the USB root. Treat these as supplied package notes pending hardware confirmation, not as independently certified compatibility claims.
+
+The HDF launchers search Linux USB mount paths `/tmp/mnt/usb1`, `/tmp/mnt/usb0`, `/tmp/mnt/usb2`, and `/run/media/usb`. The matching Amiberry CFG file maps the fixed USB volume to `/tmp/mnt/usb0` and removable USB to `/tmp/mnt/usb1`.
+
+The HDF launch modes include `vice-x64`, `vice-x64sc`, `retroarch`, `desktop`, and `terminal`; all expect `Pandory/.fs/pandory.sqxz`. The actual runtime image is absent from the repository upload, so CPU/userspace details, runtime libraries, graphics/audio APIs and actual executable payloads remain unknown.
+
+This is now target-specific evidence, not an assumption imported from THEA500 Mini/Pandory500. The uploaded reference files are under `Retrobro-C64/Reference/Pandory1200/` (mixed case), not the previously planned `RETROBRO-C64/Reference/` spelling; no reference files have been moved or altered.
