@@ -62,3 +62,36 @@ The GitHub `main` reference tree currently contains no `.Apps/`, `Vice.app` or `
 ## Next step
 
 Supply `Pandory/.Apps/Vice/Vice.app` from the original USB package. Inspect it read-only before making any Retrobro packaging or compatibility claim. Physical THEA1200 launch, C64 BASIC typing, audio/video and clean exit tests remain required.
+
+
+## VICE.app upload identified — 30 December 2026
+
+A new binary file `Vice.app` is now present at the repository root on `main`:
+- Path: `Vice.app` (repository root; not yet under `Retrobro-C64/Reference/Pandory1200/Pandory/.Apps/Vice/`).
+- Size: 25,071,616 bytes.
+- Git blob SHA: `d729a0977d97b75a258678cde179ab9f51a5a7a4`.
+
+The GitHub connector returned the file as base64. Its binary header has been decoded read-only:
+- Magic: `hsqs` (SquashFS).
+- SquashFS version: 4.0.
+- Compression ID: 4 (XZ).
+- Block size: 131,072 bytes.
+- Inode count: 163.
+- Superblock `bytes_used`: 25,067,746 bytes, within the 25,071,616-byte uploaded file.
+- Metadata table offsets also fall within the reported image size.
+
+This is consistent with the SquashFS AppDir package format expected by the Pandory runtime's `pandory-app` helper. It is not yet a full filesystem inspection. The image has not been mounted or executed.
+
+### What remains unverified
+
+The binary contents are still opaque in the current inspection environment. Consequently, the following cannot yet be confirmed:
+- Whether the SquashFS image contains `AppRun` and `app.conf`.
+- VICE version/build and whether the image actually holds VICE x64/x64sc.
+- ELF architecture and ABI of the VICE executable.
+- Shared-library dependencies and SDL linkage.
+- VICE keyboard configuration, keymap files and input options.
+- Licence/provenance notices and redistribution rights.
+
+The runtime's expected USB path is `Pandory/.Apps/Vice/Vice.app`. To preserve source evidence and folder context, the recommended reference-library location is `Retrobro-C64/Reference/Pandory1200/Pandory/.Apps/Vice/Vice.app`. The GitHub upload is currently at repository root; it has not been moved or modified.
+
+The next inspection step requires the binary to be downloaded into a filesystem-capable environment and the SquashFS contents listed/extracted read-only. Do not execute `AppRun` or any bundled executable.
