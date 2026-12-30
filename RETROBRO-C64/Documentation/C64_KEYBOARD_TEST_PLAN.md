@@ -272,3 +272,15 @@ This records a positive basic smoke-test result for the `x64sc` path. The user d
 This confirms the Accurate mode's saved keyboard setting persists across a normal VICE exit/relaunch. It is a separate configuration from standard `x64`.
 
 The full THEA1200 power-cycle persistence test has only been explicitly confirmed for the standard VICE configuration. Do not mark Accurate-mode power-cycle persistence as passed until it is tested separately.
+## Game launch and stale-media validation requirement — 30 December 2026
+
+The user requires a new title selection to detach the previous title's media before loading the new game. This is a product-level requirement, not yet a completed test.
+
+When game-loading tests begin, include:
+- D64 Game A followed by D64 Game B: only B remains mounted.
+- D64 followed by PRG or tape media: previous disk is not left attached.
+- Multi-drive cleanup before a new title.
+- Safe preservation of writable disk-image changes on detach.
+- A failed new-game load must not silently leave the old game running or mounted.
+
+See `GAME_LOADING_AND_MEDIA_HANDLING.md` for the complete requirement and acceptance plan.
