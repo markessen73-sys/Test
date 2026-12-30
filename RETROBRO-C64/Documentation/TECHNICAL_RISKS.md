@@ -138,3 +138,8 @@ Do not overgeneralize this to every game or every controller model. Game-specifi
 The user confirms that the British (UK) keyboard mapping remained selected after saving the settings, exiting VICE and launching it again. This reduces the configuration-write/persistence risk for a normal VICE relaunch in the tested setup.
 
 Do not mark full power-cycle persistence as passed until the THEA1200 has been switched off and back on and the setting rechecked. Key-by-key UK layout correctness is a separate input-compatibility test.
+## UK keyboard accuracy risk update — 30 December 2026
+
+The user reports that the expected characters appeared in the UK punctuation test, including @, colon, semicolon, asterisk, plus, equals, hyphen, slash, question mark and pound sign (£). This reduces the UK host-layout risk for the tested punctuation in the active symbolic keymap.
+
+Do not treat the limited punctuation test as full keyboard certification. Full shifted-symbol, modifier, function-key and C64-special-key coverage remains separate. Full power-cycle persistence of the saved UK mapping is also still to be tested.
