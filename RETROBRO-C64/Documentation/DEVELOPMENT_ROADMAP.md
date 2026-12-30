@@ -269,3 +269,16 @@ The user reports audible sound during the C64 BASIC SID test. Record basic VICE 
 A syntax error also appeared during the test sequence, but the offending line and cause are unknown. Track that as a separate BASIC test-script/input issue; it does not invalidate the audible audio result.
 
 The next functional test is joystick input, followed by save/config persistence and repeatability. Longer-duration audio quality/stability is not yet established.
+## Live controller input milestone reached — 30 December 2026
+
+The user confirms that the joystick polling BASIC program's displayed values change when operating the controller. Record basic joystick/controller input as passed for the tested setup.
+
+The live feasibility sequence now has user-reported passes for:
+- Standard VICE C64 launch.
+- Basic keyboard input.
+- Escape mapped to C64 RUN/STOP.
+- Audible SID sound.
+- Joystick/controller input response.
+- Return to the normal THEA1200 menu.
+
+The next major validation gate is save/config persistence across exit and relaunch, followed by a full console power cycle. Also retain broader game-specific joystick and full keyboard coverage as follow-up compatibility work.
