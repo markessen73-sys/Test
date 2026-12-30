@@ -244,3 +244,13 @@ A full THEA1200 power-off/power-on persistence test has not yet been performed. 
 This provides a positive initial check of the UK symbolic keyboard mapping for the tested punctuation. It is not a complete key-by-key keyboard acceptance test; shifted digits, quotation marks, brackets, all modifiers, cursor keys, F1–F8 and C64-specific keys should still be checked as needed.
 
 The British keyboard setting has also already been confirmed to persist across a normal VICE exit/relaunch. Full THEA1200 power-cycle persistence is still pending.
+## Full THEA1200 power-cycle persistence passed — 30 December 2026
+
+**User-reported result: PASS.**
+- British (UK) keyboard mapping had been saved in VICE.
+- The user exited VICE, powered the THEA1200 off, left the USB inserted, and powered the console back on.
+- After launching VICE again, the saved UK keyboard setting was still present.
+
+This confirms the tested VICE keyboard configuration persists across a complete THEA1200 power cycle when the USB remains inserted. This is stronger than the previously recorded normal VICE relaunch persistence test.
+
+The result applies to the tested setup and saved setting. It does not yet establish persistence for every VICE resource or all future app versions.
