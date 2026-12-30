@@ -106,3 +106,17 @@ Gate:
 - Missing emulator binary/source and license review.
 - Missing legal C64 test media/ROM strategy.
 - Missing target hardware test evidence.
+
+
+## Reference intake milestone update — 30 December 2026
+
+The top-level Pandory1200 reference files are now committed on `main` under `Retrobro-C64/Reference/Pandory1200/`. The upload includes 37 HDF launcher disks, 37 identical Amiberry CFG files, the package README, an SDL controller database, thumbnails metadata and timezone data. Original reference files remain untouched.
+
+The HDFs provide a concrete launch path and declare VICE modes `vice-x64` and `vice-x64sc`, plus RetroArch, Linux Desktop and Terminal modes. The next dependency is the missing shared runtime `Pandory/.fs/pandory.sqxz`, expected by all these launchers. Obtain/inspect that runtime before trying to build an emulator package.
+
+Updated gates:
+1. **Reference intake (partially complete):** top-level files catalogued; missing `.fs/pandory.sqxz` remains outstanding.
+2. **Runtime inspection:** inspect the SquashFS filesystem, binary architecture, VICE/RetroArch payloads, libraries, launch session, graphics/audio and input config without executing binaries.
+3. **Hardware launch test:** use an existing `Start VICE (C64)` entry on target hardware only after version compatibility and safe backup are confirmed.
+4. **Keyboard validation:** capture physical key events and test C64 BASIC before any custom mapping.
+5. **USB prototype:** stage only after runtime, launch, return and persistence have been demonstrated.
