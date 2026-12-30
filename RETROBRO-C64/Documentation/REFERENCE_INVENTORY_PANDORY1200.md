@@ -169,3 +169,40 @@ The binary contents are still opaque in the current inspection environment. Cons
 The runtime's expected USB path is `Pandory/.Apps/Vice/Vice.app`. To preserve source evidence and folder context, the recommended reference-library location is `Retrobro-C64/Reference/Pandory1200/Pandory/.Apps/Vice/Vice.app`. The GitHub upload is currently at repository root; it has not been moved or modified.
 
 The next inspection step requires the binary to be downloaded into a filesystem-capable environment and the SquashFS contents listed/extracted read-only. Do not execute `AppRun` or any bundled executable.
+## VICE 3.10 archive and AppDir follow-up — 30 December 2026
+
+### VICE data archive
+
+The user supplied vice-3.10.tar.gz. The archive is also stored on main at:
+
+Retrobro-C64/Reference/Pandory1200/Pandory/vice-3.10.tar.gz
+
+Verified locally:
+- 14,366,175 bytes.
+- SHA-256: 8e5bac18cbcb9f192380ad3ef881f8790f5b75c41d7b3da65d831985d864d6d1.
+- 3,797 regular files in total; 623 regular files under vice-3.10/data/.
+- Contains both C64 UK SDL maps: sdl_sym_uk.vkm and sdl_pos_uk.vkm.
+
+The archive is a source/data archive, not an ARM emulator executable. The ARM VICE executables remain in the separate Vice.app SquashFS AppDir.
+
+### Current GitHub locations versus live USB paths
+
+On repository main:
+- Vice.app is at repository root.
+- vice-3.10.tar.gz is under Retrobro-C64/Reference/Pandory1200/Pandory/.
+
+On a live Pandory USB, the app and archive must instead be siblings at:
+
+    Pandory/.Apps/Vice/
+        Vice.app
+        vice-3.10.tar.gz
+
+The current repository paths are evidence/reference storage; they are not the final USB layout. Do not move or overwrite the original Pandory reference files as part of this research step.
+
+### Import validation status
+
+The inspected VICE AppRun expects the archive in the parent directory of Vice.app, checks its contents against the AppDir's data-required.sha256 manifest (474 required entries), then imports the required files into the USB-resident VICE data directory. The archive's presence and top-level structure are confirmed; the AppDir's setup validator has not yet been executed, so successful per-file validation/import remains pending.
+
+### Rights caution
+
+The repository is public. Before retaining or redistributing the archive publicly or bundling it in a commercial Retrobro USB, establish the rights for every ROM/data file in the archive. VICE source-code licensing does not automatically grant redistribution rights for copyrighted ROM contents.
