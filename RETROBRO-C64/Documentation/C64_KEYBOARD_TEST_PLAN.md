@@ -96,3 +96,10 @@ A keyboard mapping is release-candidate quality only when:
 ## Current status
 
 Not run. The repository has no THEA1200 hardware evidence, emulator build, VICE keymap, or proven USB launch method yet.
+
+
+## New reference evidence — 30 December 2026
+
+The supplied HDF package includes working-intent entries named `Start VICE (C64)` and `Start VICE (C64 Accurate)`, corresponding to mode descriptors `vice-x64` and `vice-x64sc`. These are valuable candidate paths for the BASIC keyboard test. The shared runtime required by the HDFs is not yet present in the uploaded tree, so do not treat the launch path as hardware-verified.
+
+The SDL GameControllerDB file is for gamepads, not keyboard events. The keyboard test plan remains unchanged: capture the actual THEA1200 physical key events before filling any mapping values. First test should boot C64 BASIC and cover letters, numbers, punctuation, Shift, Return, Delete/Insert, cursor keys, F1–F8, Commodore, RUN/STOP, RESTORE and joystick behavior.
