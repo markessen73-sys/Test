@@ -168,3 +168,15 @@ Current handling:
 - Reproduce with a known-good legal game image in both modes, capture the failure symptom, and compare configuration/drive behavior before deciding whether the issue is a VICE setting, image/game-specific incompatibility, performance constraint or packaging defect.
 
 This is an observed user report, not a general claim that x64sc cannot run C64 games.
+## Stale media risk when switching games — 30 December 2026
+
+The user requires that opening a new game always detaches the old game's media first. This is now a mandatory product requirement.
+
+VICE 3.10 source evidence:
+- The normal disk-image attach path opens/validates the new image, then detaches the old image from the same target drive before attaching the replacement.
+- The SDL UI exposes a "Detach all disk images" action covering drives 0 and 1 for units 8–11.
+- Same-drive disk replacement alone does not clear other drives, tape images, cartridges, or media left mounted when launching a PRG or another non-disk title.
+
+Mitigation: implement an explicit Retrobro clean-media stage before each new title launch; detach all mounted disks, tape and cartridge media as applicable; verify the clean state; then attach/autostart the new title. Abort the launch and report an error if detachment fails. Preserve writes to writable media and keep same-title multi-disk swapping separate.
+
+Status: requirement documented; Retrobro orchestration and hardware tests are still pending. Standard VICE x64 is the primary gaming path based on the user's report that it works with games. Accurate x64sc remains optional due to the reported game issue.
