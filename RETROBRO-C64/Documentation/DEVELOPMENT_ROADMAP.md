@@ -309,3 +309,14 @@ The next comparison should be practical rather than theoretical: compare `x64` a
 The user reports that British (UK) keyboard mapping saved in **Start VICE (C64 Accurate)** remained selected after exiting and relaunching the Accurate emulator.
 
 Both standalone VICE modes now have a live pass for UK keyboard configuration persistence across a normal VICE relaunch. The standard `x64` setting has additionally passed a full THEA1200 power-cycle test. Accurate-mode power-cycle persistence remains to be checked separately if that level of assurance is required.
+## Standard VICE selected as primary gaming path — 30 December 2026
+
+The user reports that **Start VICE (C64 Accurate)** does not work with games. Since the exact title, media type and failure symptom are not yet known, keep the cause open and do not generalize the result to all games.
+
+For the immediate Retrobro build/test path:
+1. Use standard `Start VICE (C64)` (`x64`) as the primary/default gaming mode.
+2. Continue USB game loading and compatibility work in standard x64 first.
+3. Keep `Start VICE (C64 Accurate)` (`x64sc`) optional pending diagnosis.
+4. If needed, reproduce the Accurate-mode issue with one known-good legal D64/PRG and compare the same file and loading steps in both modes.
+
+The Accurate launcher has passed a basic launch/keyboard/audio/exit smoke test, but game compatibility is not established. Do not make it the default based on the word "accurate" alone.
