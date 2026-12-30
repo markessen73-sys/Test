@@ -224,3 +224,16 @@ The binary contents are still opaque in the current inspection environment. Cons
 The runtime's expected USB path is `Pandory/.Apps/Vice/Vice.app`. To preserve source evidence and folder context, the recommended reference-library location is `Retrobro-C64/Reference/Pandory1200/Pandory/.Apps/Vice/Vice.app`. The GitHub upload is currently at repository root; it has not been moved or modified.
 
 The next inspection step requires the binary to be downloaded into a filesystem-capable environment and the SquashFS contents listed/extracted read-only. Do not execute `AppRun` or any bundled executable.
+## VICE 3.10 archive and keyboard validation milestone — 30 December 2026
+
+The VICE 3.10 data archive is now available in the repository reference tree and its local SHA-256 has been verified. The VICE AppDir inspection confirms that first launch expects this archive alongside Vice.app, checks a 474-entry required-data manifest, and imports data to USB storage. Successful execution of that validation/import remains a test gate.
+
+The next implementation milestone is a controlled test-USB preparation and physical THEA1200 smoke test, not a final Retrobro installer:
+1. Place Vice.app and vice-3.10.tar.gz together at Pandory/.Apps/Vice/ on a disposable test USB.
+2. Preserve the original Pandory launcher HDF, config, runtime and root-level controller database.
+3. Verify first-run data validation/import and persistence.
+4. Test British host keyboard mapping with both symbolic and positional C64 keymaps.
+5. Test BASIC input, special keys, joystick, audio/video and return-to-menu behavior.
+6. Record hardware evidence before deciding whether to alter the VICE wrapper or produce a distributable USB build.
+
+Do not bundle or publicly redistribute ROM/data files until their rights have been checked. Do not modify original reference files or production firmware during this milestone.
