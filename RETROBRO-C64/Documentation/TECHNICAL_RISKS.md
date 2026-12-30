@@ -118,3 +118,8 @@ The combined live results now support:
 - Return to the stock THEA1200 menu: initial pass.
 
 Do not generalize this to every HDF mode or mark repeated launch/exit, power-cycle recovery, saving, audio, joystick or full key coverage as passed until tested independently.
+## Audio risk update after live SID test — 30 December 2026
+
+The user reports that the VICE C64 SID test produced audible sound. This reduces the basic audio-output risk for the tested VICE setup.
+
+A BASIC syntax error also occurred during the test sequence. Its source is unknown and should be investigated separately; do not classify it as an audio failure. Audio quality, stability over longer sessions and behavior after relaunch remain untested.
