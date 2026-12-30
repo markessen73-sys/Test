@@ -262,3 +262,13 @@ The result applies to the tested setup and saved setting. It does not yet establ
 - The user changed the Accurate-mode keyboard mapping to British (UK).
 
 This records a positive basic smoke-test result for the `x64sc` path. The user did not report a separate power-cycle persistence check for the Accurate-mode configuration. Do not treat this as full keyboard acceptance or a performance benchmark.
+## Accurate-mode UK configuration persistence passed — 30 December 2026
+
+**User-reported result: PASS across VICE relaunch.**
+- British (UK) mapping was saved in the **Start VICE (C64 Accurate)** mode.
+- The user exited the Accurate emulator and launched it again.
+- The UK mapping remained selected.
+
+This confirms the Accurate mode's saved keyboard setting persists across a normal VICE exit/relaunch. It is a separate configuration from standard `x64`.
+
+The full THEA1200 power-cycle persistence test has only been explicitly confirmed for the standard VICE configuration. Do not mark Accurate-mode power-cycle persistence as passed until it is tested separately.
