@@ -180,3 +180,8 @@ This is a user-reported live hardware pass for the basic end-to-end lifecycle:
 - The VICE exit/menu action returns to the original THEA1200 menu.
 
 The exit result confirms the expected return path works in this tested setup. It does not yet prove repeated launch/exit reliability, save/config persistence, joystick operation, audio, full keyboard/special-key coverage, or behavior after power cycling. Keep those as separate tests.
+## First live SID audio result reported — 30 December 2026
+
+The user reports hearing the expected electronic tone from the VICE C64 sound test. This is a live, user-reported pass for audible SID audio output on the tested THEA1200 setup.
+
+The user also reports a BASIC syntax error during the test sequence. The exact offending line and timing were not supplied, so the syntax error is recorded separately as an unresolved test-script/input anomaly. It does not negate the positive audio result. No independent recording or log was supplied.
