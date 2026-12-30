@@ -118,3 +118,42 @@ Remaining unknowns after this inspection:
 - Physical THEA1200 keyboard event values and whether VICE receives every needed key through SDL.
 - Actual C64 BASIC typing, joystick, audio/video performance, and clean return behavior on hardware.
 - Whether distribution of the VICE data archive and any ROM/data payload is allowed for the intended Retrobro package.
+## VICE 3.10 data archive supplied and verified — 30 December 2026
+
+The user supplied the VICE 3.10 source/data archive. It is also present in the public repository's main reference tree at:
+
+Retrobro-C64/Reference/Pandory1200/Pandory/vice-3.10.tar.gz
+
+The local uploaded archive has:
+- Size: 14,366,175 bytes.
+- SHA-256: 8e5bac18cbcb9f192380ad3ef881f8790f5b75c41d7b3da65d831985d864d6d1.
+- 3,797 regular files in the tar archive.
+- 623 regular files under vice-3.10/data/.
+- Includes vice-3.10/data/C64/sdl_sym_uk.vkm and vice-3.10/data/C64/sdl_pos_uk.vkm.
+
+The archive root is vice-3.10/, matching the structure expected by the VICE 3.10 package. The inspected AppRun searches for vice-3.10.tar.gz (or .zip) in the VICE AppDir's parent data directory, validates the archive against its bundled data-required.sha256 list (474 required entries), and imports validated files into the USB-resident VICE data directory. The archive has not yet been run through the app's vice-setup validator, so successful 474-file checksum validation is still pending.
+
+**Repository location is not the live USB location.** For a live USB, place both items alongside each other:
+
+    Pandory/.Apps/Vice/
+        Vice.app
+        vice-3.10.tar.gz
+
+The VICE application itself is currently stored at the repository root as Vice.app; it has not been relocated into the reference folder. Keep the uploaded source/reference copy intact.
+
+### UK keyboard-map findings from VICE 3.10 source
+
+The VICE data archive includes the standard C64 UK SDL maps:
+- C64/sdl_sym_uk.vkm — symbolic UK map.
+- C64/sdl_pos_uk.vkm — positional UK map.
+
+The VICE 3.10 source documents:
+- -keymap 0: symbolic; -keymap 1: positional.
+- -keyboardmapping 1: British host keyboard layout.
+- -symkeymap <file> and -poskeymap <file>: user-supplied keymap files.
+
+The keymap source constructs the default SDL filenames from the selected mapping and mode, so a British selection resolves to sdl_sym_uk.vkm or sdl_pos_uk.vkm for the C64. The source code gives the British mapping the numeric value 1.
+
+The supplied AppRun/config inspection did not show an explicit British keyboard selection. The initial per-mode .vicerc files contained only the VICE version marker, and AppRun did not explicitly select either UK map. Therefore the app should be tested with British host mapping selected; do not assume the presence of UK files in the archive means VICE has selected them automatically.
+
+No emulator binary or setup script was executed during this inspection. Physical THEA1200 key events and on-device typing remain unverified.
