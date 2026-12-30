@@ -143,3 +143,8 @@ Do not mark full power-cycle persistence as passed until the THEA1200 has been s
 The user reports that the expected characters appeared in the UK punctuation test, including @, colon, semicolon, asterisk, plus, equals, hyphen, slash, question mark and pound sign (£). This reduces the UK host-layout risk for the tested punctuation in the active symbolic keymap.
 
 Do not treat the limited punctuation test as full keyboard certification. Full shifted-symbol, modifier, function-key and C64-special-key coverage remains separate. Full power-cycle persistence of the saved UK mapping is also still to be tested.
+## Full power-cycle configuration persistence risk update — 30 December 2026
+
+The user confirms that the saved British (UK) keyboard mapping remained present after exiting VICE, powering the THEA1200 off with the USB inserted, powering it back on, and relaunching VICE. This reduces the configuration persistence risk beyond the previously confirmed normal VICE relaunch test.
+
+The result confirms the tested keyboard setting in the current setup; it does not prove that every VICE resource or every later version will persist identically.
