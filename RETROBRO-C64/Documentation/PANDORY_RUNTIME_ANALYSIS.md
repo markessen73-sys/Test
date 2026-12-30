@@ -200,3 +200,8 @@ Combined live test results now include successful VICE launch, basic keyboard in
 The user reports that after selecting British (UK) under VICE Settings management, choosing Save current settings, exiting VICE and launching it again, the setting remained British (UK).
 
 This is a live, user-reported pass for configuration persistence across VICE relaunch. The active keymap was Symbolic during the check. The observation is consistent with the app's USB-resident per-mode VICE configuration design, but does not yet prove persistence after a full THEA1200 power cycle. Actual UK punctuation and shifted-key correctness are still to be tested separately.
+## UK keyboard configuration survived full THEA1200 power cycle — 30 December 2026
+
+The user reports that after saving British (UK) keyboard mapping, exiting VICE, powering the THEA1200 fully off with the USB still inserted, and powering it back on, the UK setting remained selected when VICE was launched again.
+
+This is a live, user-reported pass for persistence of the tested VICE configuration across a full THEA1200 power cycle. Along with the earlier VICE relaunch check, it supports that the configuration is stored persistently in the tested USB/app setup. Do not generalize this to every VICE setting or future software build without further checks.
