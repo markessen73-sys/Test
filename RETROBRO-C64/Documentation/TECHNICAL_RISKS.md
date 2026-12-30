@@ -133,3 +133,8 @@ The joystick polling BASIC program also runs, but individual direction and fire 
 The user confirms that joystick polling values change when operating the controller. This reduces the basic controller passthrough risk for the tested VICE setup: joystick input is reaching the emulated C64 port.
 
 Do not overgeneralize this to every game or every controller model. Game-specific fire-button expectations, joystick port selection and button behavior may still require compatibility checks. Save persistence, audio stability and power-cycle behavior remain separate risks.
+## Configuration persistence risk update — 30 December 2026
+
+The user confirms that the British (UK) keyboard mapping remained selected after saving the settings, exiting VICE and launching it again. This reduces the configuration-write/persistence risk for a normal VICE relaunch in the tested setup.
+
+Do not mark full power-cycle persistence as passed until the THEA1200 has been switched off and back on and the setting rechecked. Key-by-key UK layout correctness is a separate input-compatibility test.
