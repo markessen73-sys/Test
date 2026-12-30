@@ -216,3 +216,10 @@ Follow-up: identify the BASIC line that raised the syntax error before reusing t
 - Pressing Escape on the THEA1200 keyboard works as the C64 RUN/STOP action.
 
 The Escape-to-RUN/STOP mapping is a positive special-key result. The user has not explicitly confirmed whether joystick values changed for each direction and fire input, so individual joystick directions/buttons remain pending rather than being marked passed. Record actual displayed values and test each direction/fire independently before closing the joystick test.
+## Joystick input test passed — 30 December 2026
+
+**User-reported result: PASS**
+- The C64 joystick polling BASIC program runs.
+- The joystick input values change when the user operates the controller.
+
+Record joystick input as working in the tested setup. This demonstrates that controller input reaches the emulated C64 joystick port. The user did not provide a per-direction value log, so retain the test notes/video if a formal directional evidence record is needed. Joystick gameplay compatibility and button mapping across different games may still need broader testing.
