@@ -123,3 +123,8 @@ Do not generalize this to every HDF mode or mark repeated launch/exit, power-cyc
 The user reports that the VICE C64 SID test produced audible sound. This reduces the basic audio-output risk for the tested VICE setup.
 
 A BASIC syntax error also occurred during the test sequence. Its source is unknown and should be investigated separately; do not classify it as an audio failure. Audio quality, stability over longer sessions and behavior after relaunch remain untested.
+## RUN/STOP mapping and joystick test update — 30 December 2026
+
+The user confirms that Escape on the THEA1200 keyboard triggers C64 RUN/STOP. This reduces the special-key mapping risk for that function in the tested setup.
+
+The joystick polling BASIC program also runs, but individual direction and fire responses have not been explicitly confirmed. Keep joystick mapping as partially tested until up/down/left/right/fire have each been observed.
