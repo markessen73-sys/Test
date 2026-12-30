@@ -168,3 +168,20 @@ Capture:
 - Pass/fail for each special key, sound, joystick, save persistence and return to the original menu.
 
 No physical THEA1200 launch or input test has been completed yet.
+## Live test update — VICE launch and basic keyboard input — 30 December 2026
+
+**User-reported result: PASS**
+- VICE opened successfully.
+- Keyboard input worked in the tested setup.
+
+The user has not yet itemised the keys tested or reported the active VICE mapping mode, UK host-layout setting, exact emulator mode, or a complete C64 BASIC test script. This is a positive initial smoke test, not completion of the keyboard test plan.
+
+### Remaining keyboard acceptance checks
+
+- Confirm which keyboard mode was active: symbolic or positional.
+- Confirm whether British host mapping was selected.
+- Verify letters, numbers, shifted symbols and punctuation with a repeatable BASIC script.
+- Test Return, Delete/Insert, cursor keys, left/right Shift, CTRL, Commodore, RUN/STOP, RESTORE and F1–F8.
+- Record any missing, duplicated or incorrectly shifted keys.
+
+Keep separate pass/fail records for sound, joystick, saving/persistence and return to the original THEA1200 menu. Do not mark those as passed based only on VICE opening and keyboard input.
