@@ -157,3 +157,15 @@ The keymap source constructs the default SDL filenames from the selected mapping
 The supplied AppRun/config inspection did not show an explicit British keyboard selection. The initial per-mode .vicerc files contained only the VICE version marker, and AppRun did not explicitly select either UK map. Therefore the app should be tested with British host mapping selected; do not assume the presence of UK files in the archive means VICE has selected them automatically.
 
 No emulator binary or setup script was executed during this inspection. Physical THEA1200 key events and on-device typing remain unverified.
+## First live VICE launch and keyboard input reported — 30 December 2026
+
+The user reports that VICE opened successfully and keyboard input worked during a live test.
+
+This is the first positive runtime/input result from the target environment and materially improves feasibility confidence:
+- The existing Pandory HDF/runtime path successfully reached and opened the VICE app in this test.
+- At least basic keyboard input was accepted by VICE.
+- The prior concerns that the packaged VICE app could not launch at all, or that keyboard input was wholly unavailable, are reduced.
+
+The report does not yet specify the exact VICE mode (x64 or x64sc), selected keyboard mapping (symbolic or positional), whether British host mapping was enabled, which individual keys were tested, or whether a full BASIC typing sequence was completed. Do not treat this as validation of all C64 keys or special-key behavior.
+
+The report also does not establish that sound, joystick input, save persistence, repeated launch, or clean return to the original THEA1200 menu have passed. Record those separately when tested. This is a user-reported hardware result; no independent video/log evidence was supplied with the report.
