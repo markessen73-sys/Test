@@ -210,3 +210,8 @@ Keep UK symbolic and positional comparison as the next structured input test. Th
 The user reports that pressing Escape on the THEA1200 keyboard worked as C64 RUN/STOP during the live VICE test. This is a confirmed working mapping in the tested setup.
 
 Do not assume Escape is also the VICE quit/menu shortcut in this profile; the observed behavior in this test is C64 RUN/STOP. Keep the emulator menu/exit shortcut separate and retain F10 as the previously inspected VICE menu-key fallback unless hardware testing shows otherwise.
+## Live British punctuation check passed — 30 December 2026
+
+The user reports that the British (UK) keyboard punctuation test displayed the expected characters. The tested set included @, colon, semicolon, asterisk, plus, equals, hyphen, slash, question mark and pound sign (£).
+
+Record this as a positive first-pass result for the saved British symbolic mapping. This is not evidence that every key, shifted symbol, modifier or C64-specific key has been verified. Full keyboard coverage remains a separate test.
