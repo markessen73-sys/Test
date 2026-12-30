@@ -205,3 +205,8 @@ The user reports that VICE opened and the keyboard worked in a live test. This c
 The exact mapping mode and British host-layout setting were not reported. The test does not yet establish full key coverage, correct shifted symbols, or correct C64-specific behavior. In particular, Return, Delete/Insert, cursor keys, left/right Shift, CTRL, Commodore, RUN/STOP, RESTORE, pound sign, @, punctuation and F1–F8 still need individual checks.
 
 Keep UK symbolic and positional comparison as the next structured input test. The successful basic input report is not sufficient evidence to choose a final default mapping.
+## Live Escape-to-RUN/STOP mapping result — 30 December 2026
+
+The user reports that pressing Escape on the THEA1200 keyboard worked as C64 RUN/STOP during the live VICE test. This is a confirmed working mapping in the tested setup.
+
+Do not assume Escape is also the VICE quit/menu shortcut in this profile; the observed behavior in this test is C64 RUN/STOP. Keep the emulator menu/exit shortcut separate and retain F10 as the previously inspected VICE menu-key fallback unless hardware testing shows otherwise.
