@@ -209,3 +209,10 @@ This records the observed result; it does not claim those remaining checks have 
 Record audio as passed: VICE is producing audible C64 SID output in the tested setup. Keep the syntax error as a separate test-script/input issue; its exact line and cause are unknown because the user has not identified the displayed error line or when it appeared. Do not infer that the audio subsystem failed.
 
 Follow-up: identify the BASIC line that raised the syntax error before reusing the same test program. Sound output itself does not need to be retested unless later checks reveal intermittent or incorrect audio.
+## Live RUN/STOP and joystick-poll test update — 30 December 2026
+
+**User-reported results:**
+- The joystick polling BASIC program runs on VICE.
+- Pressing Escape on the THEA1200 keyboard works as the C64 RUN/STOP action.
+
+The Escape-to-RUN/STOP mapping is a positive special-key result. The user has not explicitly confirmed whether joystick values changed for each direction and fire input, so individual joystick directions/buttons remain pending rather than being marked passed. Record actual displayed values and test each direction/fire independently before closing the joystick test.
