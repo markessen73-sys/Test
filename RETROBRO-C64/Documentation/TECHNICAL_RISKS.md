@@ -158,3 +158,13 @@ Remaining risks include relative performance versus standard `x64`, game compati
 The user confirms that the saved British (UK) keyboard mapping in **Start VICE (C64 Accurate)** remained selected after exiting and relaunching that mode. This reduces the configuration persistence risk for the `x64sc` mode across a normal app relaunch.
 
 Full console power-cycle persistence is confirmed for standard `x64`, but has not been explicitly confirmed for `x64sc`. Keep those results distinct.
+## Accurate VICE game compatibility risk update — 30 December 2026
+
+The user reports that **Start VICE (C64 Accurate)** does not work with games. The exact title, media type, loading steps and failure symptom have not been supplied; cause is therefore unknown.
+
+Current handling:
+- Standard `x64` is the preferred default for Retrobro game testing because its basic live tests have passed and it is the chosen path for USB game loading.
+- Accurate `x64sc` remains available as an optional mode, but must not be treated as game-compatible solely because it launches and produces sound.
+- Reproduce with a known-good legal game image in both modes, capture the failure symptom, and compare configuration/drive behavior before deciding whether the issue is a VICE setting, image/game-specific incompatibility, performance constraint or packaging defect.
+
+This is an observed user report, not a general claim that x64sc cannot run C64 games.
