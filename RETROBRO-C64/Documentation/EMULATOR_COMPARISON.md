@@ -92,3 +92,16 @@ After launch proof:
 ## Current conclusion
 
 Standalone VICE is likely the better dedicated-product fit if native USB execution is proven. VICE libretro is attractive only if THEA1200 already has a proven RetroArch/libretro launch environment. Both remain unverified until reference materials and hardware tests exist.
+
+
+## Pandory1200 VICE entry evidence — 30 December 2026
+
+The uploaded HDF launcher files provide a concrete new lead. Read-only extraction of embedded text (no HDF was mounted or executed) shows:
+- `Start VICE (C64).hdf` selects `vice-x64`.
+- `Start VICE (C64 Accurate).hdf` selects `vice-x64sc`.
+- Both request the shared `Pandory/.fs/pandory.sqxz` runtime through the `PANDORY-HDF-MODE-1` loader.
+- Separate HDF entries select `retroarch`, `desktop`, and `terminal`.
+
+This makes the supplied standalone VICE launch entries the best first hardware test. It is stronger evidence than the earlier generic VICE-versus-libretro decision framework, but it does not prove that the VICE executables or dependencies are present until `pandory.sqxz` is inspected. The runtime is absent from the current upload.
+
+The `.cfg` files are all byte-identical Amiberry/UAE settings, not VICE configuration files. The SDL GameControllerDB is gamepad mapping data, not a keyboard map. Do not use either as a substitute for capturing THEA1200 physical keyboard events.
