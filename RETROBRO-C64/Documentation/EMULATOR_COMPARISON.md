@@ -250,3 +250,12 @@ This confirms separate per-mode configuration persistence across a normal VICE r
 - Accurate `x64sc`: UK setting survived a VICE exit and relaunch.
 
 A full THEA1200 power-cycle test has not yet been explicitly reported for the Accurate `x64sc` configuration. Performance comparison between `x64` and `x64sc` also remains unmeasured.
+## Accurate-mode game compatibility issue reported — 30 December 2026
+
+The user reports that **Start VICE (C64 Accurate)** does not work with games. The exact game title, media type, loading method and observed failure are not yet known, so no specific technical cause can be assigned.
+
+This changes the current product recommendation:
+- **Standard VICE (`x64`)** should be the primary/default gaming path because it has passed the user's initial launch, keyboard, audio, joystick and return-to-menu tests, and it is the version being used for the next USB game-loading test.
+- **Accurate VICE (`x64sc`)** remains an optional diagnostic/compatibility mode only. Its basic launch smoke test passed, but its game compatibility is now an unresolved reported issue.
+
+Do not select x64sc as the product default on the assumption that cycle accuracy guarantees broader game compatibility. Before revisiting it, reproduce the problem with a known-good legal D64/PRG, record the exact loading steps and error/symptom, and compare the same media in x64. Check whether the issue is specific to a game, disk image, drive/timing setting, or x64sc configuration. Until diagnosed, prioritise standard x64 for Retrobro game use.
