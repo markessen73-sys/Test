@@ -156,3 +156,10 @@ Keyboard mapping is a primary feasibility risk. A real mapping cannot be finaliz
 The uploaded `gamecontrollerdb.txt` is an SDL GameControllerDB 2.0.16 database with 2,307 non-empty lines. It supplies game-controller mappings, including some Retro Games branded THEC64 controller entries. It does not contain a THEA1200 physical keyboard map, THEA1200 keyboard scancodes, or VICE symbolic/positional key assignments.
 
 The supplied Amiberry CFG files contain joystick/mouse mapping fields, but all 37 files are byte-identical and they are UAE/Amiberry settings, not VICE keyboard configuration. Do not treat them as evidence of C64 key mapping. Actual THEA1200 keyboard events and C64 special-key behavior still require capture on hardware.
+
+
+## Pandory runtime input evidence — 30 December 2026
+
+The supplied Linux runtime contains SDL2/SDL3 libraries. Its shared-SDL metadata identifies a custom SDL2 build with the source label `sdl2-evdev-cache1200`. This is a useful lead that the runtime has a target-specific SDL input layer, but the runtime image does not contain an explicit table of THEA1200 physical keyboard scancodes or VICE C64 key assignments.
+
+The `gamecontrollerdb.txt` file remains an SDL game-controller database, not a keyboard map. The Amiberry CFG files are UAE machine/controller settings and do not provide VICE keyboard mappings. Actual physical keys, modifiers, special keys, press/release events and repeat behavior must still be captured on THEA1200 hardware and checked against the VICE AppDir configuration.
