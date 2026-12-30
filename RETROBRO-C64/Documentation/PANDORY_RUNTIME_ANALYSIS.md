@@ -190,3 +190,8 @@ The user also reports a BASIC syntax error during the test sequence. The exact o
 The user reports that the joystick-polling BASIC program runs and that Escape on the THEA1200 keyboard works as the C64 RUN/STOP action.
 
 This confirms a useful C64 special-key mapping in the tested setup. It does not, by itself, confirm each joystick direction or fire button: the user has not explicitly reported the displayed joystick values changing for each input. Individual controller inputs remain to be verified.
+## Joystick input confirmed in live test — 30 December 2026
+
+The user confirms that the joystick polling BASIC program's displayed input values change when the controller is operated. This is a live, user-reported pass for controller input reaching the emulated C64 joystick port in the tested setup.
+
+Combined live test results now include successful VICE launch, basic keyboard input, Escape-to-RUN/STOP, audible SID output, joystick input response, and return to the normal THEA1200 menu. Save/config persistence, power-cycle behavior, longer-session stability and broad game-specific controller compatibility remain untested.
