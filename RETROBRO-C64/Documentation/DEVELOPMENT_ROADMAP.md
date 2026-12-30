@@ -287,3 +287,8 @@ The next major validation gate is save/config persistence across exit and relaun
 The user reports that the British (UK) keyboard mapping survived Save current settings, exit from VICE, and a fresh VICE launch. Record normal app-relaunch configuration persistence as passed.
 
 Remaining persistence gate: shut down/power off the THEA1200, power it back on, relaunch VICE and confirm the UK mapping is still selected. Then test whether actual UK punctuation/shifted symbols produce the expected C64 characters.
+## UK symbolic keyboard punctuation test passed — 30 December 2026
+
+The user reports that the saved British (UK) symbolic mapping produced the expected characters in the BASIC punctuation test, including @, :, ;, *, +, =, -, /, ? and £.
+
+This is an initial live pass for the tested UK punctuation and complements the earlier successful basic keyboard input, Escape-to-RUN/STOP and settings-relaunch persistence tests. Full keyboard coverage remains open. The next persistence gate is a complete THEA1200 power-off/power-on followed by checking that the UK mapping remains selected.
