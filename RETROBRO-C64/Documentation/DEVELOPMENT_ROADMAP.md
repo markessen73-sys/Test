@@ -250,3 +250,15 @@ The next milestone is structured validation rather than further emulator selecti
 6. Capture concise evidence (photo/video or logs) and update each test result independently.
 
 Do not mark the full keyboard test, audio, joystick, persistence or clean-exit requirements complete until each is actually checked. Keep legal review of ROM/data redistribution separate from technical feasibility.
+## End-to-end VICE launch and return milestone — 30 December 2026
+
+The user has now reported a successful live sequence on THEA1200:
+1. Select the standard Start VICE (C64) HDF from the Pandory media menu.
+2. VICE opens.
+3. Keyboard input works.
+4. Exit VICE.
+5. The normal THEA1200 menu reappears.
+
+This is a positive end-to-end feasibility milestone for the standard C64 VICE path and demonstrates that the existing launcher can return control to the stock environment in the tested case.
+
+Next work should focus on full input compatibility, sound, joystick, save/config persistence and repeatability. Do not begin final commercial USB packaging or claim general reliability until those tests and the ROM/data redistribution review are completed.
