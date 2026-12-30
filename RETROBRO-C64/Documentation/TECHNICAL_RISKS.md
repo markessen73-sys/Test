@@ -1,0 +1,45 @@
+# Retrobro C64 Technical Risks
+
+## Scope
+
+This document tracks current technical risks for Retrobro C64 on THEA1200 based on safe local inspection and explicit assumptions.
+
+## Verified local evidence
+
+- The current checkout did not include Retrobro C64, Pandory, THEA1200, emulator, or USB package reference files before this documentation was created.
+- Therefore, most implementation risks remain unresolved and require external reference material or hardware validation.
+
+## Risk register
+
+| Risk | Severity | Likelihood | Evidence / reason | Mitigation |
+|---|---:|---:|---|---|
+| Missing reference package prevents launcher verification | High | High | No Pandory/THEA1200 files found locally | Obtain reference package; hash and inspect safely. |
+| Emulator binary incompatible with target runtime | High | Medium | No target ABI/library evidence present | Verify architecture and dependencies before packaging. |
+| Keyboard mapping unusable for C64-specific keys | High | Medium | No target input maps or emulator config present | Build focused keymap tests early. |
+| USB layout assumptions wrong | High | Medium | No verified launcher folder convention | Derive layout from Pandory/THEA reference, not guesses. |
+| Licensing blocks redistribution | High | Medium | ROMs/games/emulators not present or reviewed | Track license for every payload; use placeholders until cleared. |
+| Save/config paths not writable or persistent | Medium | Medium | Target mount behavior unknown | Redirect writes to tested USB path; power-cycle test. |
+| Audio/video performance inadequate | Medium | Medium | Target hardware and emulator performance unknown | Benchmark VICE variants and lighter fallbacks. |
+| Exit-to-launcher unreliable | Medium | Medium | Launcher process contract unknown | Use documented wrapper conventions; test repeated launch/exit loops. |
+| USB corruption after power loss | Medium | Low/Medium | Write caching behavior unknown | Minimize writes; document safe shutdown/eject behavior. |
+| Scope creep into final installer too early | Medium | Medium | Final installer explicitly out of scope now | Keep milestone gated; build only after approval and validation. |
+
+## Risk handling priorities
+
+1. Acquire and catalogue reference packages.
+2. Confirm launcher USB conventions.
+3. Confirm target runtime and emulator compatibility.
+4. Prototype input mapping.
+5. Validate on hardware before release packaging.
+
+## Missing references and blockers
+
+- Pandory package/documentation for THEA1200-class device.
+- THEA1200 hardware documentation or confirmed target environment details.
+- Target-compatible C64 emulator binary/source and licenses.
+- Legal ROM/game/test-media plan.
+- Actual THEA1200 hardware test access or logs from a known matching device.
+
+## Current conclusion
+
+The dominant risk is not code complexity; it is missing verified target evidence. The project should not proceed to final installer work until the reference package, emulator choice, and hardware smoke test are complete.
