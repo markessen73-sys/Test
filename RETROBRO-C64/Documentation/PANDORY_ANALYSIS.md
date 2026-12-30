@@ -2,7 +2,7 @@
 
 ## Scope and evidence status
 
-This document distinguishes (A) files actually present in the Retrobro repository from (B) independently published THEA1200/Pandory1200 material inspected for background. The full Pandory1200 distribution and the Pandory500 comparison package have **not** been uploaded to this repository's `RETROBRO-C64/Reference/` folder and were not inspected as archives.
+This document distinguishes (A) the partial Pandory1200 reference upload on `origin/main` at `Retrobro-C64/Reference/Pandory1200/`, (B) this PR branch's documentation path `RETROBRO-C64/`, and (C) independently published THEA1200/Pandory1200 background material. The uploaded path uses different case from the project docs path. The required `Pandory/.fs/pandory.sqxz` runtime and any Pandory500 comparison package remain absent.
 
 ## Repository check (30 December 2026)
 
@@ -15,12 +15,12 @@ Inspected:
 
 Findings:
 - `RETROBRO-C64/Reference/` contains only `.gitkeep` on the PR branch.
-- No Pandory1200, Pandory500, or THEA1200 source/reference package appears in the PR branch or default branch tree.
-- No matching reference package appears in any listed branch.
+- `origin/main` contains `Retrobro-C64/Reference/Pandory1200/`, a mixed-case path distinct from `RETROBRO-C64` on Linux.
+- The uploaded tree contains 37 HDF launcher files, 37 identical CFG files, `README-pandory1200.txt`, `gamecontrollerdb.txt`, `Pandory/pandorythumbs.txt`, and `Pandory/timezone`.
+- The uploaded tree does not contain `Pandory/.fs/` or `Pandory/.fs/pandory.sqxz`.
+- No Pandory500 comparison package appears in the inspected repository tree.
 - `markessen73-sys/New` is empty.
-- No files under `RETROBRO-C64/Reference/` have been changed.
-
-This repository-level absence does not prove that no upload exists elsewhere (for example, another repository not visible to the connected account, a different branch not returned, or an uncommitted local folder).
+- No uploaded reference files have been moved, renamed, mounted, executed, or modified during this research.
 
 ## Independently published THEA1200 / Pandory1200 material inspected
 
@@ -97,7 +97,7 @@ Treat these as guide-specific observations, not universal guarantees for every T
 
 ## Current conclusion
 
-Public add-on documentation provides useful evidence that Pandory1200 supports USB-resident customisation and contains a Linux services layer. It does **not** yet prove a supported generic Linux app launcher, RetroArch availability, or the feasibility of running VICE from a self-contained Retrobro USB. The full user-supplied Pandory1200/Pandory500 reference packages remain absent from the checked repository. The gating item remains a documented or safely demonstrated route from the stock THEA1200 UI to an external Linux application and back again.
+The uploaded HDF stubs provide direct file evidence of a THEA1200/Pandory1200 USB launcher bootstrap and named launch modes for `vice-x64`, `vice-x64sc`, `retroarch`, `desktop`, and `terminal`. The missing `Pandory/.fs/pandory.sqxz` runtime remains the gating item for confirming actual VICE/RetroArch binaries, keyboard/controller handling, graphics/audio access and return-to-environment behavior. Pandory500 comparison remains unavailable.
 
 
 ## Pandory1200 reference upload inspection — 30 December 2026
@@ -129,6 +129,8 @@ Observed mode descriptors:
 | `Pandory Desktop (Linux).hdf` | `desktop` | `pandory.sqxz` |
 | `Start Terminal (Linux).hdf` | `terminal` | `pandory.sqxz` |
 
+`Activate Pandory Services.hdf` embeds `PANDORY_LAUNCH=services-only` in its launcher script rather than the same final-sector mode descriptor used by the app HDFs.
+
 The embedded launcher:
 1. Logs to `/tmp/Pandory-loader.log` and installs an exit cleanup trap.
 2. Searches `/tmp/mnt/usb1`, `/tmp/mnt/usb0`, `/tmp/mnt/usb2`, and `/run/media/usb` for its matching HDF under `Pandory/`.
@@ -150,7 +152,7 @@ The uploaded README says the package was tested on THEA1200 firmware 1.0.0 throu
 
 The CFG files are Amiberry/UAE machine and input settings, not VICE keymaps. They refer to an A1200R310 model, joystick/mouse mappings, and fixed/removable USB mount aliases at `/tmp/mnt/usb0` and `/tmp/mnt/usb1`. They do not establish Linux keyboard scancodes or C64 keyboard mapping.
 
-The SDL controller database is for game controllers, not physical keyboard mapping. It includes mappings for many controllers, including Retro Games THEC64 devices, but it does not provide THEA1200 physical keyboard events or VICE key assignments.
+The SDL controller database is for game controllers, not physical keyboard mapping. It includes Linux GameControllerDB entries for Retro Games LTD THEC64 joystick devices and THEGamepad, but it does not provide THEA1200 physical keyboard events or VICE key assignments.
 
 ### Current status after intake
 

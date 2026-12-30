@@ -7,8 +7,8 @@ This document defines a practical mapping framework for THEA1200 physical keys t
 ## Verified local evidence
 
 - No existing Retrobro C64 input configuration, emulator keymap, SDL mapping file, THEA1200 keyboard map, scancode dump, or hardware test log was present before this documentation work.
-- No C64 emulator package or VICE configuration file is present locally, so exact keymap file syntax is not verified in this checkout.
-- No THEA1200 physical keyboard reference image/manual has been supplied or inspected locally.
+- HDF launch modes for VICE are present in the uploaded reference, but the missing `pandory.sqxz` runtime means no VICE binary, VICE configuration directory, or VICE keymap file is inspectable yet.
+- No THEA1200 physical keyboard event capture, scancode dump, or VICE key assignment file is present in the inspected upload.
 
 ## Mapping strategy
 

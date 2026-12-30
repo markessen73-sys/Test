@@ -9,7 +9,7 @@ This document records what is and is not known about THEA1200 compatibility for 
 - No THEA1200 reference files, manuals, firmware extracts, logs, screenshots, hardware photos, launcher files, keyboard maps, or compatibility notes were present before this documentation work.
 - No local files matched `THEA`, `A1200`, or `RETROBRO` before this documentation was created.
 - The repository's existing `/agent/repos/Test/README.md` describes a browser game project, not target hardware integration.
-- No reference package is visible or inspectable locally. A later request stated `Reference/Pandory1200` was extracted, but this VM still shows only `.gitkeep` under `RETROBRO-C64/Reference/`.
+- The PR branch path `RETROBRO-C64/Reference/` contains only `.gitkeep`, but `origin/main` contains a partial uploaded reference at `Retrobro-C64/Reference/Pandory1200/`.
 
 ## Unknowns that must not be assumed
 
@@ -18,13 +18,13 @@ This document records what is and is not known about THEA1200 compatibility for 
 | Hardware identity | Unknown | Determines whether any other platform evidence is relevant. |
 | CPU architecture / ABI | Unknown | Determines whether standalone VICE or libretro binaries can run. |
 | OS and userspace | Unknown | Determines libc, dynamic linker, permissions, and executable format. |
-| Launcher model | Unknown | Determines whether USB entries can start native code. |
-| USB filesystem support | Unknown | Determines packaging and write/persistence design. |
+| Launcher model | HDF launch stubs are file-evidenced; hardware UI behavior still needs confirmation | Determines whether USB entries can start native code. |
+| USB filesystem support | README says MBR/exFAT; hardware confirmation still required | Determines packaging and write/persistence design. |
 | Physical keyboard event model | Unknown | Determines symbolic/positional keyboard mapping strategy. |
 | Scancodes/keycodes | Unknown | Must be captured; they are not invented in these docs. |
 | Controller/joystick stack | Unknown | Determines joystick port mapping and hotkeys. |
 | Graphics/audio APIs | Unknown | Determines whether SDL, DRM/KMS, framebuffer, ALSA, PulseAudio, or another backend is viable. |
-| Pandory support | Unknown | Cannot be assumed from other devices. |
+| Pandory support | Uploaded README identifies Pandory1200 for THEA1200 firmware 1.0.0-1.0.5 | Still needs hardware/runtime confirmation. |
 
 ## Compatibility principles
 
@@ -58,7 +58,7 @@ This document records what is and is not known about THEA1200 compatibility for 
 
 ## Current conclusion
 
-Compatibility is unverified. The only reliable local conclusion is that evidence is missing and must be gathered before compatibility, launcher, or installer claims are made.
+Compatibility is partially evidenced by the uploaded Pandory1200 launch files and README, but not proven as a Retrobro C64 product. The missing `pandory.sqxz` runtime and lack of hardware tests mean binaries, keyboard/controller input, graphics/audio, persistence and clean return behavior remain unverified.
 
 
 ## Pandory1200 reference package intake — 30 December 2026

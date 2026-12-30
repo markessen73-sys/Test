@@ -7,8 +7,8 @@ This document re-evaluates standalone VICE `x64`/`x64sc` versus VICE libretro fo
 ## Verified local evidence
 
 - No C64 emulator binary, source tree, package archive, configuration file, VICE keymap, RetroArch package, libretro core, or license file was present before this documentation work.
-- No local launcher or device reference material identifies a supported emulator.
-- No reference package has been supplied or inspected locally.
+- The uploaded HDF stubs identify launch modes `vice-x64`, `vice-x64sc`, and `retroarch`, all depending on the missing `Pandory/.fs/pandory.sqxz` runtime.
+- No VICE binary, RetroArch binary, libretro core, VICE keymap, or runtime filesystem is inspectable until that SquashFS image is supplied.
 
 ## Unknowns that control emulator choice
 
@@ -16,8 +16,8 @@ This document re-evaluates standalone VICE `x64`/`x64sc` versus VICE libretro fo
 |---|---|
 | THEA1200 CPU/ABI/libc | Determines whether any prebuilt standalone or libretro binary can run. |
 | Available graphics/audio/input APIs | Determines standalone VICE backend viability. |
-| Proven USB launch method | Determines whether native binaries, scripts, or launcher metadata can start the emulator. |
-| Presence of RetroArch/libretro runtime | Determines whether VICE libretro is practical. |
+| Proven USB launch method | HDF bootstrap is file-evidenced; hardware UI selection and session return still need proof. |
+| Presence of RetroArch/libretro runtime | `retroarch` mode exists; runtime contents are missing. |
 | Keyboard event fidelity | Determines whether symbolic or positional mapping can support C64 specials. |
 | License/redistribution constraints | Determines what can ship in a USB product. |
 
@@ -68,7 +68,7 @@ Risks and validation needs:
 
 ## Current recommendation
 
-Do not choose an emulator packaging model until the THEA1200 USB launch method is proven.
+Use the file-evidenced standalone VICE HDF entries as the first hardware-test path, while keeping VICE libretro as a secondary path until the runtime proves RetroArch/core availability.
 
 After launch proof:
 

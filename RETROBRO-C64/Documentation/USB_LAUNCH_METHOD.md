@@ -4,7 +4,7 @@
 
 This document is research only. It does not define a final installer, and no unknown executable or script has been run.
 
-The repository's `RETROBRO-C64/Reference/` folder still contains only `.gitkeep` on PR #31 and on the default branch. The requested Pandory1200/Pandory500 reference package is not present in the checked repository.
+The PR branch's `RETROBRO-C64/Reference/` folder still contains only `.gitkeep`, but `origin/main` contains a partial Pandory1200 upload at `Retrobro-C64/Reference/Pandory1200/`. That mixed-case path is separate on Linux. No Pandory500 comparison package is present, and the required `Pandory/.fs/pandory.sqxz` runtime is missing.
 
 ## Product requirement
 
@@ -29,7 +29,7 @@ The documented add-ons:
 - Describe Linux helper processes in the Pandory Services environment.
 - Describe AmigaOS startup/menu interactions, including the stock RGL Options menu and a Start Workbench action.
 
-This supports the possibility of USB-resident extensions. It does **not** show a generic documented menu entry format for launching an arbitrary Linux GUI application from USB. It also does not prove RetroArch exists on the target.
+This supports the possibility of USB-resident extensions. The uploaded HDF stubs further show a concrete HDF launch handoff, but the missing runtime still prevents verification of the final session script, UI return path, graphics/audio/input handling and actual RetroArch/VICE binaries.
 
 ## USB launch questions that remain unanswered
 
@@ -90,7 +90,7 @@ RETROBRO-C64/
 
 ## Current conclusion
 
-USB-resident customisation is supported by published Pandory1200 add-on examples, but a supported generic USB application-launch mechanism and clean exit path have not been established. A proven external-application launch and return path is the gate before emulator selection, packaging, or installer work.
+USB-resident customisation and an HDF-to-SquashFS launch bootstrap are now file-evidenced. The independent Retrobro C64 USB product is plausible if it can supply or depend on the expected runtime layout, but installer/product design remains blocked until `pandory.sqxz` is inspected and hardware confirms launch, input, graphics/audio and clean return behavior.
 
 
 ## Pandory1200 reference upload inspection — 30 December 2026

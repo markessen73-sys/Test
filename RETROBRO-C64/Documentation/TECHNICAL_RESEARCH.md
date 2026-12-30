@@ -3,9 +3,9 @@
 ## Purpose and evidence boundaries
 
 This document records feasibility research for a self-contained Retrobro Commodore 64 USB product intended for THEA1200. Findings are divided into:
-- **Repository evidence**: files actually present in this project's GitHub repository.
+- **Repository evidence**: files present in this GitHub repository, including the partial Pandory1200 upload on `origin/main` under `Retrobro-C64/Reference/Pandory1200/`.
 - **External public documentation**: separately published THEA1200/Pandory1200 add-on documentation.
-- **Unverified target assumptions**: matters that still require the complete reference package or physical hardware tests.
+- **Unverified target assumptions**: matters that still require the missing `pandory.sqxz` runtime, Pandory500 package, or physical hardware tests.
 
 No unknown binary or script has been executed. No original Pandory reference files have been modified.
 
@@ -13,10 +13,11 @@ No unknown binary or script has been executed. No original Pandory reference fil
 
 Repository: `markessen73-sys/Test`, PR branch `cursor/retrobro-c64-research-c39b`, PR #31.
 
-- `RETROBRO-C64/Reference/` contains only `.gitkeep`.
-- The default branch and all returned branch trees contain no Pandory1200, Pandory500, or THEA1200 reference package.
+- PR branch path `RETROBRO-C64/Reference/` contains only `.gitkeep`.
+- `origin/main` contains a partial Pandory1200 reference upload at `Retrobro-C64/Reference/Pandory1200/` (mixed-case `Retrobro-C64`, not the PR branch's `RETROBRO-C64`).
+- The upload contains HDF launcher stubs, Amiberry CFG files, README, SDL controller database, thumbnails and timezone, but not `Pandory/.fs/pandory.sqxz`.
+- No Pandory500 comparison package is present in the inspected repository tree.
 - The other repository visible to the connected GitHub account, `markessen73-sys/New`, is empty.
-- The full user-supplied reference archive/package therefore remains unavailable in the checked repository.
 
 ## External public documentation inspected
 
@@ -36,12 +37,12 @@ These add-on examples do not establish a generic external Linux application laun
 
 | Area | Status | Why it matters |
 |---|---|---|
-| Exact hardware identity / CPU / ABI | Not established from the user's package | Determines binary compatibility. |
-| Linux kernel and userspace | Partial evidence of Linux services only | Determines available libc, shell, libraries and launch method. |
-| Stock menu/application registration | Not established | Determines whether an emulator can be launched by the user. |
+| Exact hardware identity / CPU / ABI | Not established by the partial upload | Determines binary compatibility. |
+| Linux kernel and userspace | HDF stubs expect a SquashFS runtime but that runtime is missing | Determines available libc, shell, libraries and launch method. |
+| Stock menu/application registration | HDF launch entries are file-evidenced; stock UI selection still needs hardware confirmation | Determines whether an emulator can be launched by the user. |
 | USB filesystem and mount behavior | Examples show USB root and `/mnt/Pandory/` paths | Actual filesystem, mount timing, permissions and write behavior need target proof. |
-| RetroArch/libretro runtime | Not established | Determines feasibility of VICE libretro. |
-| Standalone native app execution | Not established for arbitrary user applications | Determines feasibility of standalone VICE. |
+| RetroArch/libretro runtime | `retroarch` launch mode is file-evidenced; runtime contents absent | Determines feasibility of VICE libretro. |
+| Standalone native app execution | `vice-x64` and `vice-x64sc` modes are file-evidenced; actual binaries absent | Determines feasibility of standalone VICE. |
 | Keyboard/controller event stack | Not established | Needed for C64 key mapping and joystick support. |
 | Graphics/audio backend | Not established for full-screen Linux applications | Needed for emulator video/audio. |
 | Exit/recovery contract | Stock Workbench return path appears in AutoNet docs | Clean arbitrary-app exit path still unproven. |
@@ -78,7 +79,7 @@ A C64 keyboard matrix and special actions are not equivalent to a modern PC keyb
 
 ## Current conclusion
 
-Published Pandory1200 add-on documentation gives a credible starting point for USB-resident extensions and confirms that Linux helper processes exist in the described environment. It does not yet show the generic Linux app launch contract needed for Retrobro C64. The full user-requested Pandory1200/Pandory500 package is still missing from the checked repository, so the project's next decisive task is reference intake plus proving an external-app launch/return path on THEA1200.
+The uploaded Pandory1200 HDF launchers now provide direct file evidence for a USB-resident HDF-to-SquashFS runtime handoff and named VICE/RetroArch launch modes. The decisive blocker is narrower than before: `Pandory/.fs/pandory.sqxz` is missing, so the actual runtime filesystem, binaries, VICE/RetroArch packaging, graphics/audio/input stack, keyboard handling and final return behavior remain uninspectable. Pandory500 comparison material is also absent.
 
 
 ## Pandory1200 reference upload inspection — 30 December 2026
