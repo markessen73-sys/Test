@@ -234,3 +234,13 @@ Record joystick input as working in the tested setup. This demonstrates that con
 This confirms that the UK keyboard-layout setting persisted across a normal VICE exit and relaunch in the tested setup. Active keymap remained Symbolic during this check.
 
 A full THEA1200 power-off/power-on persistence test has not yet been performed. Also, correct UK punctuation and shifted-symbol behavior still require a deliberate typing test; the menu selection alone does not prove every key is mapped correctly.
+## UK keyboard accuracy test passed — 30 December 2026
+
+**User-reported result: PASS.**
+- The user ran the BASIC punctuation check after selecting and saving British (UK) keyboard mapping.
+- The user reports that the displayed characters were all correct.
+- The test included @, colon, semicolon, asterisk, plus, equals, hyphen, slash, question mark and the pound sign (£).
+
+This provides a positive initial check of the UK symbolic keyboard mapping for the tested punctuation. It is not a complete key-by-key keyboard acceptance test; shifted digits, quotation marks, brackets, all modifiers, cursor keys, F1–F8 and C64-specific keys should still be checked as needed.
+
+The British keyboard setting has also already been confirmed to persist across a normal VICE exit/relaunch. Full THEA1200 power-cycle persistence is still pending.
