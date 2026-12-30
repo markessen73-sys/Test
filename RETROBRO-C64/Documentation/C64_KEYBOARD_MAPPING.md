@@ -198,3 +198,10 @@ The inspected THEA1200 VICE AppRun did not explicitly select British layout, and
 4. Record which host physical keys generate each event on THEA1200. The keymap files describe VICE's expected SDL keysyms; they do not prove the THEA1200 sends those events.
 
 Do not treat the presence of UK maps in the archive as proof they are selected or that the THEA1200 physical keyboard matches them. Hardware testing remains mandatory.
+## Initial live keyboard test result — 30 December 2026
+
+The user reports that VICE opened and the keyboard worked in a live test. This confirms that basic keyboard input reaches the running VICE application in the tested setup.
+
+The exact mapping mode and British host-layout setting were not reported. The test does not yet establish full key coverage, correct shifted symbols, or correct C64-specific behavior. In particular, Return, Delete/Insert, cursor keys, left/right Shift, CTRL, Commodore, RUN/STOP, RESTORE, pound sign, @, punctuation and F1–F8 still need individual checks.
+
+Keep UK symbolic and positional comparison as the next structured input test. The successful basic input report is not sufficient evidence to choose a final default mapping.
