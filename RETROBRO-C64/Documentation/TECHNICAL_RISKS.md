@@ -99,3 +99,12 @@ The binary contents are still opaque in the current inspection environment. Cons
 The runtime's expected USB path is `Pandory/.Apps/Vice/Vice.app`. To preserve source evidence and folder context, the recommended reference-library location is `Retrobro-C64/Reference/Pandory1200/Pandory/.Apps/Vice/Vice.app`. The GitHub upload is currently at repository root; it has not been moved or modified.
 
 The next inspection step requires the binary to be downloaded into a filesystem-capable environment and the SquashFS contents listed/extracted read-only. Do not execute `AppRun` or any bundled executable.
+## Risk register update after first live VICE launch — 30 December 2026
+
+The user reports that VICE opened successfully and keyboard input worked in a live test. This reduces two high-priority feasibility risks:
+- **VICE app/runtime incompatibility:** reduced from unresolved/high concern to initial live-launch pass for the tested setup.
+- **No usable keyboard input:** reduced from unresolved/high concern to initial basic-input pass.
+
+These are limited results. The exact emulator mode, keyboard mapping, British host-layout setting and tested keys have not been recorded. Full C64 key coverage and special-key handling remain open.
+
+Still unverified: sound, joystick, saving and persistence, repeated launch/exit, return to the original menu, performance under sustained use, and legal distribution rights for the ROM/data files. Maintain these as separate test gates.
