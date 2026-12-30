@@ -259,3 +259,10 @@ This changes the current product recommendation:
 - **Accurate VICE (`x64sc`)** remains an optional diagnostic/compatibility mode only. Its basic launch smoke test passed, but its game compatibility is now an unresolved reported issue.
 
 Do not select x64sc as the product default on the assumption that cycle accuracy guarantees broader game compatibility. Before revisiting it, reproduce the problem with a known-good legal D64/PRG, record the exact loading steps and error/symptom, and compare the same media in x64. Check whether the issue is specific to a game, disk image, drive/timing setting, or x64sc configuration. Until diagnosed, prioritise standard x64 for Retrobro game use.
+## Retrobro game switching must detach previous media — 30 December 2026
+
+The user confirms the **standard VICE (x64)** version works with games. The earlier report that games did not work applies to **VICE Accurate (x64sc)**. The product direction is therefore standard x64 as the primary game mode; x64sc stays optional pending diagnosis.
+
+A mandatory product requirement has been added in `GAME_LOADING_AND_MEDIA_HANDLING.md`: every selection of a different title must cleanly detach the previous title's mounted media before the new title is attached or autostarted. This must cover all disk drives, plus tape and cartridge media where supported. Do not rely only on VICE's same-drive disk-image replacement, because that does not guarantee that media in other drives or other media categories have been cleared.
+
+The requirement must also preserve writable disk-image changes, handle multi-disk swaps as an explicit same-title operation, and abort the new launch if detachment fails. This orchestration has not yet been implemented or tested on hardware.
