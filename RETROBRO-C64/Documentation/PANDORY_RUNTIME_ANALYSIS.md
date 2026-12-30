@@ -195,3 +195,8 @@ This confirms a useful C64 special-key mapping in the tested setup. It does not,
 The user confirms that the joystick polling BASIC program's displayed input values change when the controller is operated. This is a live, user-reported pass for controller input reaching the emulated C64 joystick port in the tested setup.
 
 Combined live test results now include successful VICE launch, basic keyboard input, Escape-to-RUN/STOP, audible SID output, joystick input response, and return to the normal THEA1200 menu. Save/config persistence, power-cycle behavior, longer-session stability and broad game-specific controller compatibility remain untested.
+## British keyboard setting persisted across VICE relaunch — 30 December 2026
+
+The user reports that after selecting British (UK) under VICE Settings management, choosing Save current settings, exiting VICE and launching it again, the setting remained British (UK).
+
+This is a live, user-reported pass for configuration persistence across VICE relaunch. The active keymap was Symbolic during the check. The observation is consistent with the app's USB-resident per-mode VICE configuration design, but does not yet prove persistence after a full THEA1200 power cycle. Actual UK punctuation and shifted-key correctness are still to be tested separately.
