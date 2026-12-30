@@ -169,3 +169,14 @@ This is the first positive runtime/input result from the target environment and 
 The report does not yet specify the exact VICE mode (x64 or x64sc), selected keyboard mapping (symbolic or positional), whether British host mapping was enabled, which individual keys were tested, or whether a full BASIC typing sequence was completed. Do not treat this as validation of all C64 keys or special-key behavior.
 
 The report also does not establish that sound, joystick input, save persistence, repeated launch, or clean return to the original THEA1200 menu have passed. Record those separately when tested. This is a user-reported hardware result; no independent video/log evidence was supplied with the report.
+## First successful return to THEA1200 menu reported — 30 December 2026
+
+The user confirms that after launching the standard `Start VICE (C64)` entry, VICE opened, keyboard input worked, and the user exited VICE and returned to the normal THEA1200 menu.
+
+This is a user-reported live hardware pass for the basic end-to-end lifecycle:
+- Stock THEA1200 media menu launches the standard VICE C64 HDF.
+- The Pandory runtime dispatches to the VICE AppDir successfully.
+- Keyboard input is accepted by VICE.
+- The VICE exit/menu action returns to the original THEA1200 menu.
+
+The exit result confirms the expected return path works in this tested setup. It does not yet prove repeated launch/exit reliability, save/config persistence, joystick operation, audio, full keyboard/special-key coverage, or behavior after power cycling. Keep those as separate tests.
