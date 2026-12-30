@@ -304,3 +304,8 @@ The user reports completing the guided smoke test for **Start VICE (C64 Accurate
 The standard `x64` path had already passed the same basic functional checks, and its UK keyboard setting was confirmed to survive a full THEA1200 power cycle. Record both standalone VICE launch modes as basic live-test passes.
 
 The next comparison should be practical rather than theoretical: compare `x64` and `x64sc` performance, responsiveness and compatibility with the same legal test program/game. Do not assume Accurate-mode power-cycle persistence or equal performance until separately tested.
+## Accurate-mode settings relaunch persistence passed — 30 December 2026
+
+The user reports that British (UK) keyboard mapping saved in **Start VICE (C64 Accurate)** remained selected after exiting and relaunching the Accurate emulator.
+
+Both standalone VICE modes now have a live pass for UK keyboard configuration persistence across a normal VICE relaunch. The standard `x64` setting has additionally passed a full THEA1200 power-cycle test. Accurate-mode power-cycle persistence remains to be checked separately if that level of assurance is required.
