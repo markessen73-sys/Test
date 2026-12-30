@@ -70,3 +70,14 @@ The HDF launchers search Linux USB mount paths `/tmp/mnt/usb1`, `/tmp/mnt/usb0`,
 The HDF launch modes include `vice-x64`, `vice-x64sc`, `retroarch`, `desktop`, and `terminal`; all expect `Pandory/.fs/pandory.sqxz`. The actual runtime image is absent from the repository upload, so CPU/userspace details, runtime libraries, graphics/audio APIs and actual executable payloads remain unknown.
 
 This is now target-specific evidence, not an assumption imported from THEA500 Mini/Pandory500. The uploaded reference files are under `Retrobro-C64/Reference/Pandory1200/` (mixed case), not the previously planned `RETROBRO-C64/Reference/` spelling; no reference files have been moved or altered.
+
+
+## Pandory Linux runtime inspection — 30 December 2026
+
+A separately supplied `pandory.sqxz` image has been inspected read-only. It is a SquashFS 4.0/XZ Linux runtime whose SHA-256 matches the expected Pandory1200 1.0 image hash in the upstream preparation script. The runtime contains 32-bit ARM EABI binaries and libraries, Pandory's HDF-session supervisor, SDL2/SDL3 and ALSA components.
+
+The HDF session contains USB filesystem handling for `vfat`, `exfat`, `texfat` and `fuseblk`; it binds USB into the chroot as `/mnt` and `/run/media/usb`. C64 launch modes dispatch to `Pandory/.Apps/Vice/Vice.app`, passing `x64` or `x64sc`. The AppDir itself is absent from the current uploaded Reference tree.
+
+SDL metadata identifies SDL2 with source label `sdl2-evdev-cache1200`, plus SDL3 backends `malifb` and `x11`. This is evidence of the graphics/input library layer, not proof of physical THEA1200 keyboard event codes or successful VICE keyboard mapping. ALSA components are present, but no hardware audio test has occurred.
+
+The runtime reduces uncertainty about USB launch and target userspace, but the actual VICE package, keyboard event mapping, performance, and physical launch/exit behavior remain unverified.
