@@ -210,3 +210,8 @@ This is a live, user-reported pass for persistence of the tested VICE configurat
 The user reports completing the guided test of the Pandory **Start VICE (C64 Accurate)** launcher and changing its keyboard mapping to British (UK). The guided test covered launching the Accurate variant, typing, checking sound and exiting back to the THEA1200 menu; the user reported that all steps were done.
 
 This adds a positive live test result for the `vice-x64sc` dispatch path alongside the earlier standard `vice-x64` test. The report does not provide measured performance, detailed key-by-key results or a full power-cycle persistence check specific to the Accurate configuration. Do not infer those beyond what was reported.
+## Accurate VICE UK setting persisted across relaunch — 30 December 2026
+
+The user confirms that after saving British (UK) keyboard mapping in **Start VICE (C64 Accurate)**, exiting that emulator and launching it again, the setting remained selected. This is a live, user-reported pass for the Accurate `x64sc` mode's normal relaunch configuration persistence.
+
+The standard `x64` configuration has separately survived a full THEA1200 power cycle. A full power-cycle check for the Accurate configuration has not yet been reported.
