@@ -223,3 +223,14 @@ The Escape-to-RUN/STOP mapping is a positive special-key result. The user has no
 - The joystick input values change when the user operates the controller.
 
 Record joystick input as working in the tested setup. This demonstrates that controller input reaches the emulated C64 joystick port. The user did not provide a per-direction value log, so retain the test notes/video if a formal directional evidence record is needed. Joystick gameplay compatibility and button mapping across different games may still need broader testing.
+## UK keyboard setting persistence test passed — 30 December 2026
+
+**User-reported result: PASS across VICE relaunch.**
+- The British (UK) keyboard mapping was selected in VICE Settings management.
+- The user selected Save current settings.
+- VICE was exited and launched again.
+- On reopening Settings management, the keyboard mapping still showed British (UK).
+
+This confirms that the UK keyboard-layout setting persisted across a normal VICE exit and relaunch in the tested setup. Active keymap remained Symbolic during this check.
+
+A full THEA1200 power-off/power-on persistence test has not yet been performed. Also, correct UK punctuation and shifted-symbol behavior still require a deliberate typing test; the menu selection alone does not prove every key is mapped correctly.
