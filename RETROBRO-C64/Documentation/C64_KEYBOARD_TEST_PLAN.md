@@ -185,3 +185,18 @@ The user has not yet itemised the keys tested or reported the active VICE mappin
 - Record any missing, duplicated or incorrectly shifted keys.
 
 Keep separate pass/fail records for sound, joystick, saving/persistence and return to the original THEA1200 menu. Do not mark those as passed based only on VICE opening and keyboard input.
+## Live return-to-menu test result — 30 December 2026
+
+**User-reported result: PASS**
+- The user exited VICE and it returned to the normal THEA1200 menu.
+
+Combined with the earlier user-reported launch and keyboard pass, the initial end-to-end launch/input/exit path is now working.
+
+Still to test separately:
+- Full keyboard coverage, including punctuation, modifiers, cursor keys, function keys and C64-specific keys.
+- Audio.
+- Joystick.
+- Save/config persistence after exiting and relaunching.
+- Repeated launch/exit cycles and power-cycle persistence.
+
+This records the observed result; it does not claim those remaining checks have passed.
