@@ -320,3 +320,18 @@ For the immediate Retrobro build/test path:
 4. If needed, reproduce the Accurate-mode issue with one known-good legal D64/PRG and compare the same file and loading steps in both modes.
 
 The Accurate launcher has passed a basic launch/keyboard/audio/exit smoke test, but game compatibility is not established. Do not make it the default based on the word "accurate" alone.
+## Mandatory media detach before opening a new game — 30 December 2026
+
+The user confirms standard VICE (`x64`) works with games. The Accurate version (`x64sc`) has a reported game-compatibility problem, so standard x64 is the primary Retrobro gaming path for now.
+
+A new mandatory requirement has been documented in `GAME_LOADING_AND_MEDIA_HANDLING.md`: when a user selects a different title, Retrobro must detach the previous title's mounted media before attaching or autostarting the new title. The clean-media stage must cover all disk drives and also tape/cartridge media when supported; it must not rely solely on same-drive disk replacement.
+
+Implementation and acceptance tests still required:
+1. Validate selected media before disturbing the running title.
+2. Safely detach old disk/tape/cartridge media and preserve writable-image changes.
+3. Confirm no old title media remains mounted; abort if detach fails.
+4. Attach/autostart the new title and verify success.
+5. Keep multi-disk swaps within a title separate from switching to a new game.
+6. Test D64-to-D64, D64-to-PRG, D64-to-tape, cartridge-to-disk, multiple-drive cleanup, failed-load handling and write preservation on THEA1200.
+
+Do not mark this requirement implemented until those tests pass on hardware.
