@@ -148,3 +148,8 @@ Do not treat the limited punctuation test as full keyboard certification. Full s
 The user confirms that the saved British (UK) keyboard mapping remained present after exiting VICE, powering the THEA1200 off with the USB inserted, powering it back on, and relaunching VICE. This reduces the configuration persistence risk beyond the previously confirmed normal VICE relaunch test.
 
 The result confirms the tested keyboard setting in the current setup; it does not prove that every VICE resource or every later version will persist identically.
+## Accurate VICE runtime risk update — 30 December 2026
+
+The user reports completing the guided live test of **Start VICE (C64 Accurate)**, including launch, keyboard operation, sound check and clean return to the THEA1200 menu, and changing its keyboard mapping to British (UK). This reduces the basic compatibility/launch risk for the `x64sc` mode in the tested setup.
+
+Remaining risks include relative performance versus standard `x64`, game compatibility, sustained-session stability, detailed special-key coverage and whether the Accurate-mode UK setting survives a full console power cycle. VICE libretro remains untested.
