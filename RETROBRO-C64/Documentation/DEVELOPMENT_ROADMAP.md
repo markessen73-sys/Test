@@ -297,3 +297,10 @@ This is an initial live pass for the tested UK punctuation and complements the e
 The user reports that the saved British (UK) keyboard mapping survived a complete THEA1200 power-off and restart with the USB left inserted. After rebooting and launching VICE again, the UK setting was still present.
 
 Record full power-cycle persistence of the tested keyboard configuration as passed. This completes the current basic persistence milestone for that setting (save, VICE relaunch, and console power cycle). Continue to test save-state/media behavior and other VICE preferences separately; this result should not be generalized to all data or settings.
+## Both standalone VICE C64 launch modes smoke-tested — 30 December 2026
+
+The user reports completing the guided smoke test for **Start VICE (C64 Accurate)** and changing its keyboard mapping to British (UK). The guided steps included launch, typing, sound and clean exit back to the THEA1200 menu.
+
+The standard `x64` path had already passed the same basic functional checks, and its UK keyboard setting was confirmed to survive a full THEA1200 power cycle. Record both standalone VICE launch modes as basic live-test passes.
+
+The next comparison should be practical rather than theoretical: compare `x64` and `x64sc` performance, responsiveness and compatibility with the same legal test program/game. Do not assume Accurate-mode power-cycle persistence or equal performance until separately tested.
