@@ -1,109 +1,100 @@
 # Pandory Analysis for Retrobro C64
 
-## Scope
+## Scope and evidence status
 
-This document evaluates Pandory only as a possible external launcher/reference path. It does not assume Pandory supports THEA1200 or that THEA1200 shares hardware, firmware, or launcher behavior with Pandory-supported devices.
+This document distinguishes (A) files actually present in the Retrobro repository from (B) independently published THEA1200/Pandory1200 material inspected for background. The full Pandory1200 distribution and the Pandory500 comparison package have **not** been uploaded to this repository's `RETROBRO-C64/Reference/` folder and were not inspected as archives.
 
-## Verified local evidence
+## Repository check (30 December 2026)
 
-- No Pandory archive, extracted package, launcher binary, config file, README, or script is visible in this checkout.
-- No extracted `Pandory1200` or `Pandory500` package is visible in the project tree or under `RETROBRO-C64/Reference/`.
-- The only current filename match for `Pandory` in this checkout is this documentation file.
-- The only content matches for `Pandory` are in project documentation under `RETROBRO-C64/Documentation/`.
-- No command-line entrypoints, executable formats, folder names, metadata fields, supported-device list, USB image layout, RetroArch package, input configuration, graphics/audio integration, USB mount behavior, or return-to-menu behavior have been locally verified from Pandory files.
+Inspected:
+- Repository: `markessen73-sys/Test`
+- PR branch: `cursor/retrobro-c64-research-c39b`
+- Default branch: `main`
+- All branches returned by GitHub for this repository
+- Other repository visible to the connected account: `markessen73-sys/New`
 
-## Corrected position
+Findings:
+- `RETROBRO-C64/Reference/` contains only `.gitkeep` on the PR branch.
+- No Pandory1200, Pandory500, or THEA1200 source/reference package appears in the PR branch or default branch tree.
+- No matching reference package appears in any listed branch.
+- `markessen73-sys/New` is empty.
+- No files under `RETROBRO-C64/Reference/` have been changed.
 
-Pandory must be treated as unverified for THEA1200 until a reliable THEA1200-specific Pandory package, compatibility statement, source, or hardware test is supplied. Evidence from THEA500 Mini or other devices is not enough by itself to define THEA1200 behavior.
+This repository-level absence does not prove that no upload exists elsewhere (for example, another repository not visible to the connected account, a different branch not returned, or an uncommitted local folder).
 
-## Information needed if Pandory material is supplied
+## Independently published THEA1200 / Pandory1200 material inspected
 
-Inspect without executing unknown binaries:
+These are public upstream projects, not user-uploaded reference files:
 
-1. Package name, version, source, and checksum.
-2. Explicit supported device list.
-3. Whether THEA1200 is named and under what firmware/version constraints.
-4. Top-level USB layout.
-5. Launcher metadata file names and formats.
-6. Existing emulator integration examples.
-7. Script conventions, shebangs, runtime dependencies, and environment variables.
-8. Expected executable permissions and filesystem requirements.
-9. USB mount paths at runtime.
-10. Input handling, SDL/evdev mapping, hotkeys, and controller configuration.
-11. Save-data and configuration persistence locations.
-12. Exit/restart behavior expected by the launcher.
-13. Any checksums, signing, or package validation requirements.
+- `miklesz/Pandory1200-AutoNet` README, commit `979e1f56901d41453f81d5ab4ef3c763f5c176d0`.
+- `miklesz/Pandory1200-AutoNet` `patch.py`, same commit.
+- `miklesz/Pandory1200-WiFiStatus` README, commit `def3991edd8b6a4dd2841242b2e6f87769d6cc1a`.
+- `RetroIsTheNewBlack/thea1200` network/SSH guide, commit `11de0a690e274902c37f9223c81e6cb978ddbf20`.
 
-## Integration questions
+### Findings from AutoNet README
 
-| Question | Why it matters |
-|---|---|
-| Does Pandory explicitly support THEA1200? | Determines whether it is relevant or only background research. |
-| Does Pandory provide a generic USB app launcher? | Determines whether Retrobro C64 can be independent from internal storage. |
-| Does it include RetroArch/libretro? | Affects VICE libretro feasibility. |
-| Does it support standalone native binaries? | Affects standalone VICE feasibility. |
-| Does it provide input remapping? | Affects C64 keyboard/joystick strategy. |
-| Does it control exit-to-menu behavior? | Affects wrapper and product reliability. |
+The README describes an unofficial add-on for Pandory1200 1.0 that lives on the USB stick and claims to leave console firmware untouched. It describes:
+1. An AmigaOS startup script running before the desktop.
+2. Starting Pandory Services when no IPv4 route is available.
+3. Returning through the stock RGL Options menu and selecting Start Workbench.
+4. Host-side preparation using copies of USB system files, Amiberry, Python, 7-Zip, and a user-supplied A1200 Kickstart ROM.
+5. Replacing `Pandory/.fs/pandory.sqxz` and selected files at the USB root.
+6. Linux host preparation support as experimental in that project's own documentation.
+7. A physical THEA1200 prototype test, while explicitly warning that a fresh RC2 installation still needs an end-to-end hardware test.
 
-## Safe inspection approach
+This is evidence of a USB-resident modification/add-on workflow and an AmigaOS-to-Pandory-services interaction. It is **not** evidence of a generic arbitrary-Linux-app launcher contract.
 
-- Store original archives in `RETROBRO-C64/Reference/` unchanged.
-- Record filename, size, checksum, provenance, and version.
-- Extract only a copy into a working area under `RETROBRO-C64/Development/`.
-- Inspect text files and metadata with read-only tools.
-- Use archive listing and file-identification tools when needed; do not execute supplied binaries or scripts.
-- Promote only verified THEA1200-relevant findings into USB or installer design.
+### Findings from WiFiStatus README
 
+The README describes a compiled 68020 Amiga-side status program and a Linux helper that queries Pandory's `wpa_cli` for `wlan0` state/RSSI. The two components exchange files in a folder on the USB stick. Its installation process again prepares local copies, writes selected files to the USB root, and updates `Pandory/.fs/pandory.sqxz`.
 
-## Follow-up availability check - Pandory1200
+This demonstrates at least one documented example of an AmigaOS/Linux helper pair cooperating through USB-resident files. It does not show that a general-purpose Linux GUI application can be registered in the stock menu or launched as a normal external application.
 
-A later request asked for inspection of extracted Pandory1200 files without assuming a fixed location, including project-directory and `Reference` searches. In this VM and branch, safe inspection could not locate any extracted Pandory1200 or Pandory500 tree.
+### Findings from THEA1200 network/SSH guide
 
-Directories inspected:
+The guide describes:
+- A USB Ethernet adapter using a Realtek RTL8153 chipset.
+- Selecting “Activate Pandory Services” in the THEA1200 menu.
+- A Linux kernel module/service path and DHCP network setup.
+- SSH access as root in the described setup.
+- Persistent configuration files under `/mnt/Pandory/.user/`.
 
-| Directory | Result |
-|---|---|
-| `/workspace` | Searched the current project checkout for filenames and content matching `Pandory`, `pandory`, `PANDORY`, `Pandory1200`, and `Pandory500`. No extracted package, archive, launcher, script, config, binary, USB image, or reference tree was found. |
-| `/workspace/RETROBRO-C64` | Contains only the project skeleton: `Development`, `Documentation`, `Reference`, `Testing`, and `USB_Build`. No Pandory package is present. |
-| `/workspace/RETROBRO-C64/Reference` | Contains only `/workspace/RETROBRO-C64/Reference/.gitkeep`. There are no Reference subdirectories to inspect, including no `Pandory1200` or `Pandory500` subdirectory. |
-| `/workspace/RETROBRO-C64/Development` | No Pandory working copy or derived inspection files are present. |
-| `/workspace/RETROBRO-C64/USB_Build` | No Pandory USB layout, staged launcher, RetroArch package, or emulator payload is present. |
-| `/workspace/RETROBRO-C64/Testing` | No hardware logs, screenshots, input captures, or launch-test artifacts are present. |
-| `/workspace/RETROBRO-C64/Documentation` | Contains project Markdown notes only; these are not Pandory source/reference files. |
+Treat these as guide-specific observations, not universal guarantees for every THEA1200 firmware or Pandory version. Root SSH is a security-sensitive configuration and is not a product dependency to assume.
 
-Additional checks:
+## Requested technology evidence matrix
 
-- Checked tracked files on the active PR branch and found only `/workspace/RETROBRO-C64/Reference/.gitkeep` under `Reference`.
-- Checked ignored and untracked files with `git status --ignored --untracked-files=all`; no hidden Pandory package or ignored Reference content was reported.
-- Fetched and inspected the existing PR branch `origin/cursor/retrobro-c64-research-c39b`; no `Pandory1200`, `Pandory500`, or extracted Reference tree appeared.
-- No unknown binaries or scripts were executed, and no files under `RETROBRO-C64/Reference/` were modified.
-
-## Requested evidence matrix
-
-Because the extracted files are not present here, the requested file-evidence analysis remains blocked:
-
-| Topic | File evidence available in this checkout | Current finding |
+| Topic | Available evidence | What remains unproven |
 |---|---|---|
-| Working USB-based Linux application launch mechanism | None | Not established. No launcher manifest, startup script, native executable convention, package metadata, or device support file is available to inspect. |
-| Adaptability for Retrobro C64 | None | Not established. There is no proven THEA1200/Pandory1200 launch path to adapt for VICE, libretro, or a wrapper. |
-| USB Linux environment | None | Not established. No root filesystem, `/etc`, init scripts, BusyBox/userspace files, mount scripts, kernel modules, or runtime logs are visible. |
-| RetroArch packaging | None | Not established. No RetroArch binary, libretro core, config, assets, playlists, shader layout, or core info files are visible. |
-| Keyboard input | None | Not established. No SDL, evdev, RetroArch input, VICE keymap, or THEA1200 physical-key mapping files are visible. |
-| Controller input | None | Not established. No gamepad autoconfig, udev rules, SDL mappings, or launcher hotkey configuration is visible. |
-| Graphics access | None | Not established. No display backend configuration, DRM/fbdev/SDL/OpenGL/Vulkan files, or runtime logs are visible. |
-| Audio access | None | Not established. No ALSA/PulseAudio/SDL audio configuration or device logs are visible. |
-| USB mounting | None | Not established. No mount scripts, volume-label requirements, filesystem requirements, udev rules, or observed mount paths are visible. |
-| Return to original environment | None | Not established. No exit scripts, launcher restart hooks, menu integration, watchdog behavior, or recovery procedure is visible. |
-| Pandory500 comparison | None | Not possible. No Pandory500 files are present to compare packaging, launch method, input, graphics/audio, USB mount, or return behavior. |
+| USB-resident operation | Add-on guides place files on the USB stick and modify selected root/Pandory paths. | Exact full USB layout, all filesystem requirements, and whether every THEA1200 version behaves the same. |
+| Linux environment | Pandory Services and Linux helpers are described; `wpa_cli`, BusyBox shell, and Linux networking are referenced. | Full OS image, CPU ABI, libc, kernel version, userspace packages, graphical session, runtime library inventory. |
+| Linux application launch | Linux background helpers are described. | A supported generic application registration/launch API or direct arbitrary GUI app launch path from USB. |
+| RetroArch | No inspected source demonstrated RetroArch bundled or supported. | Presence/version of RetroArch, libretro ABI, core loading paths, config and asset paths. |
+| Keyboard | AutoNet describes simulated and actual menu keyboard interactions; stock options menu receives key events. | THEA1200 Linux evdev/SDL event codes, keymap files, focus handling, key capture and C64 key mapping. |
+| Controller | No concrete controller mapping evidence in these guides. | Device enumeration, SDL/evdev mappings, joystick port assignment and menu hotkeys. |
+| Graphics | WiFiStatus describes a 68020 Amiga-side window over Workbench title bar. | Linux display session/backend, framebuffer/DRM/OpenGL/SDL availability for a full-screen emulator. |
+| Audio | No relevant audio evidence in the inspected guides. | Audio devices, ALSA/OSS/PulseAudio/SDL backend, latency and mixer controls. |
+| USB mount/write | Examples use USB root and `Pandory/.fs/`; helpers communicate via USB folders. | Mount paths at Linux runtime, permissions, FAT/exFAT/ext support, symlink/exec-bit behavior, write persistence. |
+| Return to original UI | AutoNet explicitly uses the stock RGL Options menu / Start Workbench sequence. | A supported clean exit from an arbitrary Linux GUI app back to the menu; process supervision and recovery. |
+| Pandory500 comparison | No Pandory500 files or technical source package inspected in this task. | All platform-level comparisons. Do not infer A500 Mini behavior transfers to THEA1200. |
 
-Missing items required for a real Pandory1200 assessment:
+## Implications for Retrobro C64
 
-1. The extracted `Pandory1200` package or archive in the checkout, preferably under `RETROBRO-C64/Reference/` unchanged.
-2. File listing, sizes, and checksums for the supplied package.
-3. Any Pandory1200 README, install notes, compatibility list, or supported-device declaration.
-4. Any launcher metadata, scripts, or config files that describe USB discovery and app launch.
-5. Any runtime logs or hardware observations from THEA1200 boot/launch/exit testing.
+1. The documented add-ons make a USB-resident, firmware-preserving approach credible as a design direction, but do not yet supply a proven C64 application launch mechanism.
+2. The most important next evidence is the full Pandory1200 package or a maintainer-supported description of its application launcher and process handoff.
+3. Do not begin with a full-screen RetroArch assumption. First determine whether the stock UI can launch an external Linux process and how that process should exit.
+4. A minimal Linux helper already running within Pandory is not equivalent to a user-launched emulator.
+5. Keep any test application and all writable settings/saves on USB only after mount, permissions, and persistence are demonstrated on hardware.
+6. Treat SSH access as an optional development diagnostic only, not a required consumer-facing feature.
+
+## Safe inspection rules
+
+- Keep original reference files and archives immutable under `RETROBRO-C64/Reference/`.
+- Record source URL, version/commit, filename, size, SHA-256, and licence/provenance.
+- Work on copies under `Development/`.
+- Inspect archive listings, scripts, text, executable metadata and binary formats without executing unknown files.
+- Do not patch Pandory system images or write to a physical THEA1200 USB stick as part of this research milestone.
+- Do not redistribute ROMs, Kickstart images, disk images, or proprietary system files.
 
 ## Current conclusion
 
-Pandory may become useful if THEA1200 support is proven, but it cannot currently be used as a foundation for Retrobro C64 design from this checkout. The immediate blocker is access to the stated extracted Pandory1200 files; without them, no USB Linux launch mechanism, RetroArch packaging model, input stack, graphics/audio path, USB mount behavior, return-to-environment path, or Pandory500 comparison can be verified.
+Public add-on documentation provides useful evidence that Pandory1200 supports USB-resident customisation and contains a Linux services layer. It does **not** yet prove a supported generic Linux app launcher, RetroArch availability, or the feasibility of running VICE from a self-contained Retrobro USB. The full user-supplied Pandory1200/Pandory500 reference packages remain absent from the checked repository. The gating item remains a documented or safely demonstrated route from the stock THEA1200 UI to an external Linux application and back again.
