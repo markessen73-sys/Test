@@ -237,3 +237,16 @@ The next implementation milestone is a controlled test-USB preparation and physi
 6. Record hardware evidence before deciding whether to alter the VICE wrapper or produce a distributable USB build.
 
 Do not bundle or publicly redistribute ROM/data files until their rights have been checked. Do not modify original reference files or production firmware during this milestone.
+## Live smoke-test milestone reached — 30 December 2026
+
+The user reports that VICE opened successfully and keyboard input worked in a live test. The project has therefore moved beyond static package inspection: there is now a positive initial runtime/input result from the target setup.
+
+The next milestone is structured validation rather than further emulator selection:
+1. Record the VICE mode and active keyboard layout/mapping.
+2. Complete a BASIC typing and punctuation test, then test all C64-specific and function keys.
+3. Test audio and joystick behavior.
+4. Test save/config persistence across a full exit and relaunch.
+5. Confirm clean return to the original THEA1200 menu, then repeat the launch/exit cycle.
+6. Capture concise evidence (photo/video or logs) and update each test result independently.
+
+Do not mark the full keyboard test, audio, joystick, persistence or clean-exit requirements complete until each is actually checked. Keep legal review of ROM/data redistribution separate from technical feasibility.
