@@ -108,3 +108,13 @@ The user reports that VICE opened successfully and keyboard input worked in a li
 These are limited results. The exact emulator mode, keyboard mapping, British host-layout setting and tested keys have not been recorded. Full C64 key coverage and special-key handling remain open.
 
 Still unverified: sound, joystick, saving and persistence, repeated launch/exit, return to the original menu, performance under sustained use, and legal distribution rights for the ROM/data files. Maintain these as separate test gates.
+## Live return-to-menu risk update — 30 December 2026
+
+The user confirms that VICE was exited successfully and the normal THEA1200 menu reappeared. This reduces the previously unresolved launcher-return risk for the tested standard C64 VICE path.
+
+The combined live results now support:
+- VICE launch: initial pass.
+- Basic keyboard input: initial pass.
+- Return to the stock THEA1200 menu: initial pass.
+
+Do not generalize this to every HDF mode or mark repeated launch/exit, power-cycle recovery, saving, audio, joystick or full key coverage as passed until tested independently.
