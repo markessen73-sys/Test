@@ -200,3 +200,12 @@ Still to test separately:
 - Repeated launch/exit cycles and power-cycle persistence.
 
 This records the observed result; it does not claim those remaining checks have passed.
+## Live SID audio test result — 30 December 2026
+
+**User-reported result: PASS for audio output.**
+- The user heard the expected electronic SID tone during the C64 BASIC sound test.
+- The user also reports that a BASIC syntax error occurred during the test sequence.
+
+Record audio as passed: VICE is producing audible C64 SID output in the tested setup. Keep the syntax error as a separate test-script/input issue; its exact line and cause are unknown because the user has not identified the displayed error line or when it appeared. Do not infer that the audio subsystem failed.
+
+Follow-up: identify the BASIC line that raised the syntax error before reusing the same test program. Sound output itself does not need to be retested unless later checks reveal intermittent or incorrect audio.
