@@ -241,3 +241,12 @@ This provides a live user-reported pass for the Accurate VICE launcher in the te
 The practical results reported across the two modes include launch, keyboard operation, sound and clean return to the THEA1200 menu. The user has selected British (UK) keyboard mapping in Accurate mode; persistence across a complete console power cycle has been explicitly confirmed for the earlier tested VICE configuration, but should not be assumed for Accurate mode unless rechecked there.
 
 No controlled performance comparison has been performed between x64 and x64sc. The Accurate build may be more demanding, but frame rate, latency, compatibility with games and long-session stability have not been measured. VICE libretro remains untested.
+## Accurate-mode UK configuration persisted across relaunch — 30 December 2026
+
+The user confirms that the British (UK) keyboard mapping was saved in **Start VICE (C64 Accurate)**, then the Accurate emulator was exited and launched again; the UK setting remained selected.
+
+This confirms separate per-mode configuration persistence across a normal VICE relaunch for both tested launch modes:
+- Standard `x64`: UK setting survived a full THEA1200 power cycle.
+- Accurate `x64sc`: UK setting survived a VICE exit and relaunch.
+
+A full THEA1200 power-cycle test has not yet been explicitly reported for the Accurate `x64sc` configuration. Performance comparison between `x64` and `x64sc` also remains unmeasured.
