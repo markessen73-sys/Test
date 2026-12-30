@@ -282,3 +282,8 @@ The live feasibility sequence now has user-reported passes for:
 - Return to the normal THEA1200 menu.
 
 The next major validation gate is save/config persistence across exit and relaunch, followed by a full console power cycle. Also retain broader game-specific joystick and full keyboard coverage as follow-up compatibility work.
+## VICE settings persistence across relaunch passed — 30 December 2026
+
+The user reports that the British (UK) keyboard mapping survived Save current settings, exit from VICE, and a fresh VICE launch. Record normal app-relaunch configuration persistence as passed.
+
+Remaining persistence gate: shut down/power off the THEA1200, power it back on, relaunch VICE and confirm the UK mapping is still selected. Then test whether actual UK punctuation/shifted symbols produce the expected C64 characters.
