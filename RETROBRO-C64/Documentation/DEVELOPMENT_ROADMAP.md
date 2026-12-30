@@ -292,3 +292,8 @@ Remaining persistence gate: shut down/power off the THEA1200, power it back on, 
 The user reports that the saved British (UK) symbolic mapping produced the expected characters in the BASIC punctuation test, including @, :, ;, *, +, =, -, /, ? and £.
 
 This is an initial live pass for the tested UK punctuation and complements the earlier successful basic keyboard input, Escape-to-RUN/STOP and settings-relaunch persistence tests. Full keyboard coverage remains open. The next persistence gate is a complete THEA1200 power-off/power-on followed by checking that the UK mapping remains selected.
+## Full THEA1200 power-cycle persistence passed — 30 December 2026
+
+The user reports that the saved British (UK) keyboard mapping survived a complete THEA1200 power-off and restart with the USB left inserted. After rebooting and launching VICE again, the UK setting was still present.
+
+Record full power-cycle persistence of the tested keyboard configuration as passed. This completes the current basic persistence milestone for that setting (save, VICE relaunch, and console power cycle). Continue to test save-state/media behavior and other VICE preferences separately; this result should not be generalized to all data or settings.
