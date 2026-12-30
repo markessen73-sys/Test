@@ -79,3 +79,65 @@ A C64 keyboard matrix and special actions are not equivalent to a modern PC keyb
 ## Current conclusion
 
 Published Pandory1200 add-on documentation gives a credible starting point for USB-resident extensions and confirms that Linux helper processes exist in the described environment. It does not yet show the generic Linux app launch contract needed for Retrobro C64. The full user-requested Pandory1200/Pandory500 package is still missing from the checked repository, so the project's next decisive task is reference intake plus proving an external-app launch/return path on THEA1200.
+
+
+## Pandory1200 reference upload inspection — 30 December 2026
+
+The reference files have now been uploaded to the repository's `main` branch in `Retrobro-C64/Reference/Pandory1200/` by commit `d059a9b34b58c4891213968f2f7fda312f352d2a`. This uses mixed-case `Retrobro-C64`, whereas the project documentation folder is `RETROBRO-C64`. Paths are case-sensitive on Linux. The original uploaded reference files have not been moved, renamed, modified, or executed.
+
+### Inventory
+
+- 37 HDF launcher disks, each 131,072 bytes (128 KiB).
+- 37 CFG files, each 3,033 bytes. All 37 have the same Git blob SHA and therefore identical contents.
+- `README-pandory1200.txt` (1,376 bytes).
+- `gamecontrollerdb.txt` (615,267 bytes; 2,307 non-empty lines, SDL GameControllerDB 2.0.16 format).
+- `Pandory/pandorythumbs.txt` (4,907,613 bytes).
+- `Pandory/timezone` (14 bytes; contains `Europe/Berlin`).
+
+There is no `Pandory/.fs/` directory or `pandory.sqxz` file in this upload.
+
+### Launcher HDF inspection (read-only)
+
+The HDF files were inspected by decoding their bytes and extracting embedded printable strings; no disk image was mounted and no program or script was executed. The C64-related HDFs contain an embedded BusyBox shell launcher and a `Startup-Sequence` reference to `C:host-rum-busybox` / `Pandory-Mode`.
+
+Observed mode descriptors:
+
+| HDF entry | Mode | Runtime |
+|---|---|---|
+| `Start VICE (C64).hdf` | `vice-x64` | `pandory.sqxz` |
+| `Start VICE (C64 Accurate).hdf` | `vice-x64sc` | `pandory.sqxz` |
+| `Pandory (Retroarch).hdf` | `retroarch` | `pandory.sqxz` |
+| `Pandory Desktop (Linux).hdf` | `desktop` | `pandory.sqxz` |
+| `Start Terminal (Linux).hdf` | `terminal` | `pandory.sqxz` |
+
+The embedded launcher:
+1. Logs to `/tmp/Pandory-loader.log` and installs an exit cleanup trap.
+2. Searches `/tmp/mnt/usb1`, `/tmp/mnt/usb0`, `/tmp/mnt/usb2`, and `/run/media/usb` for its matching HDF under `Pandory/`.
+3. Reads a mode descriptor from sector 255 of the HDF and checks the `PANDORY-HDF-MODE-1` signature.
+4. Checks that `Pandory/.fs/$runtime` exists and accepts `pandory.sqxz` or a `pandory-*.sqxz` runtime name.
+5. Uses `losetup -r` and mounts the SquashFS runtime read-only.
+6. Requires `/usr/share/pandory/hdf-runtime-v3` and `/usr/libexec/pandory-hdf-session`.
+7. Passes `PANDORY_HDF_SLOT`, `PANDORY_HDF_LOOP`, and `PANDORY_LAUNCH` to the session script.
+
+This is direct file evidence of a USB-resident HDF-to-Linux runtime launch mechanism on THEA1200. It supersedes earlier statements in this document that no launcher mechanism could be found.
+
+### Remaining blocker
+
+The runtime image that the HDFs expect — `Pandory/.fs/pandory.sqxz` — is not included in the uploaded tree. Consequently, the actual Linux filesystem, VICE/RetroArch binaries, shared libraries, graphics/audio backend, VICE configuration, keyboard input implementation, and final process/return behavior cannot yet be inspected. The HDF bootstrap script contains an exit cleanup trap, but the session script itself is in the missing runtime.
+
+### Other uploaded text/config evidence
+
+The uploaded README says the package was tested on THEA1200 firmware 1.0.0 through 1.0.5, warns against updating beyond that without confirmation, and specifies an MBR/exFAT USB stick. It says to place the Pandory files at the USB root, keep `gamecontrollerdb.txt` at the root, put ROMs in `Pandory/.roms/`, and BIOS files in `Pandory/.roms/bios/`. These are statements in the supplied README, not independently verified guarantees for every firmware revision.
+
+The CFG files are Amiberry/UAE machine and input settings, not VICE keymaps. They refer to an A1200R310 model, joystick/mouse mappings, and fixed/removable USB mount aliases at `/tmp/mnt/usb0` and `/tmp/mnt/usb1`. They do not establish Linux keyboard scancodes or C64 keyboard mapping.
+
+The SDL controller database is for game controllers, not physical keyboard mapping. It includes mappings for many controllers, including Retro Games THEC64 devices, but it does not provide THEA1200 physical keyboard events or VICE key assignments.
+
+### Current status after intake
+
+- USB launch mechanism: **file-evidenced**, pending runtime image and hardware verification.
+- Standalone VICE entry points: **file-evidenced** (`vice-x64` and `vice-x64sc` mode names).
+- RetroArch entry point: **file-evidenced** (`retroarch` mode name).
+- Actual Linux runtime and binaries: **not inspectable yet**; `pandory.sqxz` is missing.
+- Physical THEA1200 keyboard mapping: **not established**.
+- HDF session exit/return details: **partially evidenced only**; bootstrap cleanup exists, session behavior is missing.
