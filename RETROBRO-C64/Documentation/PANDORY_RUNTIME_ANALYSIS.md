@@ -205,3 +205,8 @@ This is a live, user-reported pass for configuration persistence across VICE rel
 The user reports that after saving British (UK) keyboard mapping, exiting VICE, powering the THEA1200 fully off with the USB still inserted, and powering it back on, the UK setting remained selected when VICE was launched again.
 
 This is a live, user-reported pass for persistence of the tested VICE configuration across a full THEA1200 power cycle. Along with the earlier VICE relaunch check, it supports that the configuration is stored persistently in the tested USB/app setup. Do not generalize this to every VICE setting or future software build without further checks.
+## Accurate VICE C64 mode live test reported — 30 December 2026
+
+The user reports completing the guided test of the Pandory **Start VICE (C64 Accurate)** launcher and changing its keyboard mapping to British (UK). The guided test covered launching the Accurate variant, typing, checking sound and exiting back to the THEA1200 menu; the user reported that all steps were done.
+
+This adds a positive live test result for the `vice-x64sc` dispatch path alongside the earlier standard `vice-x64` test. The report does not provide measured performance, detailed key-by-key results or a full power-cycle persistence check specific to the Accurate configuration. Do not infer those beyond what was reported.
