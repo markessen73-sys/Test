@@ -6,10 +6,11 @@ This document evaluates Pandory only as a possible external launcher/reference p
 
 ## Verified local evidence
 
-- No Pandory archive, extracted package, launcher binary, config file, README, or script was present before this documentation work.
-- No local files matched `Pandory` before this documentation was created.
-- No Pandory package has been supplied or inspected locally.
-- No command-line entrypoints, executable formats, folder names, metadata fields, or supported device list have been locally verified.
+- No Pandory archive, extracted package, launcher binary, config file, README, or script is visible in this checkout.
+- No extracted `Pandory1200` or `Pandory500` package is visible in the project tree or under `RETROBRO-C64/Reference/`.
+- The only current filename match for `Pandory` in this checkout is this documentation file.
+- The only content matches for `Pandory` are in project documentation under `RETROBRO-C64/Documentation/`.
+- No command-line entrypoints, executable formats, folder names, metadata fields, supported-device list, USB image layout, RetroArch package, input configuration, graphics/audio integration, USB mount behavior, or return-to-menu behavior have been locally verified from Pandory files.
 
 ## Corrected position
 
@@ -56,25 +57,53 @@ Inspect without executing unknown binaries:
 
 ## Follow-up availability check - Pandory1200
 
-A later request stated that `Reference/Pandory1200` had been downloaded and extracted. In this VM and branch, safe inspection could not locate that directory or any `Pandory1200`, `Pandory500`, or THEA1200 reference tree:
+A later request asked for inspection of extracted Pandory1200 files without assuming a fixed location, including project-directory and `Reference` searches. In this VM and branch, safe inspection could not locate any extracted Pandory1200 or Pandory500 tree.
 
-- Checked `RETROBRO-C64/Reference/` with normal file listing tools: only `.gitkeep` was present.
-- Checked ignored/untracked files under `RETROBRO-C64/Reference/`: only `.gitkeep` was present.
-- Fetched `origin/cursor/retrobro-c64-research-c39b` and `origin/main`; no reference files appeared.
-- Searched `/agent/repos` for `Pandory1200`, `Pandory500`, `Reference`, and `THEA1200` reference paths; no extracted package was found.
+Directories inspected:
 
-Because the reference files are not present here, no Pandory1200 architecture, filesystem image, RetroArch packaging, keyboard, controller, graphics/audio, USB mount, or return-to-environment behavior has been inspected or verified.
+| Directory | Result |
+|---|---|
+| `/workspace` | Searched the current project checkout for filenames and content matching `Pandory`, `pandory`, `PANDORY`, `Pandory1200`, and `Pandory500`. No extracted package, archive, launcher, script, config, binary, USB image, or reference tree was found. |
+| `/workspace/RETROBRO-C64` | Contains only the project skeleton: `Development`, `Documentation`, `Reference`, `Testing`, and `USB_Build`. No Pandory package is present. |
+| `/workspace/RETROBRO-C64/Reference` | Contains only `/workspace/RETROBRO-C64/Reference/.gitkeep`. There are no Reference subdirectories to inspect, including no `Pandory1200` or `Pandory500` subdirectory. |
+| `/workspace/RETROBRO-C64/Development` | No Pandory working copy or derived inspection files are present. |
+| `/workspace/RETROBRO-C64/USB_Build` | No Pandory USB layout, staged launcher, RetroArch package, or emulator payload is present. |
+| `/workspace/RETROBRO-C64/Testing` | No hardware logs, screenshots, input captures, or launch-test artifacts are present. |
+| `/workspace/RETROBRO-C64/Documentation` | Contains project Markdown notes only; these are not Pandory source/reference files. |
 
-Second recheck after a follow-up stated the exact path `RETROBRO-C64/Reference/Pandory1200/`:
+Additional checks:
 
-- Direct lookup of `/agent/repos/Test/RETROBRO-C64/Reference/Pandory1200` reported that the path does not exist.
-- Ignored-file listing of `RETROBRO-C64/Reference/` still showed only `.gitkeep`.
-- Case-insensitive nearby searches for `Pandory1200` / `pandory1200` under `/agent/repos/Test` and `/agent/repos` found no files.
-- Project and user stores were also checked for `Pandory1200`; no matching files were found.
-- Fetched the PR branch and `main` again; `RETROBRO-C64/Reference/` still contained only `.gitkeep`.
+- Checked tracked files on the active PR branch and found only `/workspace/RETROBRO-C64/Reference/.gitkeep` under `Reference`.
+- Checked ignored and untracked files with `git status --ignored --untracked-files=all`; no hidden Pandory package or ignored Reference content was reported.
+- Fetched and inspected the existing PR branch `origin/cursor/retrobro-c64-research-c39b`; no `Pandory1200`, `Pandory500`, or extracted Reference tree appeared.
+- No unknown binaries or scripts were executed, and no files under `RETROBRO-C64/Reference/` were modified.
 
-The requested direct file-evidence analysis therefore remains blocked in this VM.
+## Requested evidence matrix
+
+Because the extracted files are not present here, the requested file-evidence analysis remains blocked:
+
+| Topic | File evidence available in this checkout | Current finding |
+|---|---|---|
+| Working USB-based Linux application launch mechanism | None | Not established. No launcher manifest, startup script, native executable convention, package metadata, or device support file is available to inspect. |
+| Adaptability for Retrobro C64 | None | Not established. There is no proven THEA1200/Pandory1200 launch path to adapt for VICE, libretro, or a wrapper. |
+| USB Linux environment | None | Not established. No root filesystem, `/etc`, init scripts, BusyBox/userspace files, mount scripts, kernel modules, or runtime logs are visible. |
+| RetroArch packaging | None | Not established. No RetroArch binary, libretro core, config, assets, playlists, shader layout, or core info files are visible. |
+| Keyboard input | None | Not established. No SDL, evdev, RetroArch input, VICE keymap, or THEA1200 physical-key mapping files are visible. |
+| Controller input | None | Not established. No gamepad autoconfig, udev rules, SDL mappings, or launcher hotkey configuration is visible. |
+| Graphics access | None | Not established. No display backend configuration, DRM/fbdev/SDL/OpenGL/Vulkan files, or runtime logs are visible. |
+| Audio access | None | Not established. No ALSA/PulseAudio/SDL audio configuration or device logs are visible. |
+| USB mounting | None | Not established. No mount scripts, volume-label requirements, filesystem requirements, udev rules, or observed mount paths are visible. |
+| Return to original environment | None | Not established. No exit scripts, launcher restart hooks, menu integration, watchdog behavior, or recovery procedure is visible. |
+| Pandory500 comparison | None | Not possible. No Pandory500 files are present to compare packaging, launch method, input, graphics/audio, USB mount, or return behavior. |
+
+Missing items required for a real Pandory1200 assessment:
+
+1. The extracted `Pandory1200` package or archive in the checkout, preferably under `RETROBRO-C64/Reference/` unchanged.
+2. File listing, sizes, and checksums for the supplied package.
+3. Any Pandory1200 README, install notes, compatibility list, or supported-device declaration.
+4. Any launcher metadata, scripts, or config files that describe USB discovery and app launch.
+5. Any runtime logs or hardware observations from THEA1200 boot/launch/exit testing.
 
 ## Current conclusion
 
-Pandory may become useful if THEA1200 support is proven, but it cannot currently be used as a foundation for Retrobro C64 design. The immediate blockers are access to the stated `Reference/Pandory1200` tree in this checkout and a verified THEA1200 USB launch method.
+Pandory may become useful if THEA1200 support is proven, but it cannot currently be used as a foundation for Retrobro C64 design from this checkout. The immediate blocker is access to the stated extracted Pandory1200 files; without them, no USB Linux launch mechanism, RetroArch packaging model, input stack, graphics/audio path, USB mount behavior, return-to-environment path, or Pandory500 comparison can be verified.
