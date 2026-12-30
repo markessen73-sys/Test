@@ -9,7 +9,7 @@ This document defines the USB launch research needed for Retrobro C64 on THEA120
 - No existing USB build, THEA1200 USB package, Pandory USB layout, launcher manifest, or executable payload was present before this documentation work.
 - `RETROBRO-C64/USB_Build/` exists as a staging location for future rebuildable USB content.
 - No final installer has been built.
-- No reference package has been supplied or inspected locally.
+- No reference package is visible or inspectable locally. A later request stated `Reference/Pandory1200` was extracted, but this VM still shows only `.gitkeep` under `RETROBRO-C64/Reference/`.
 
 ## Corrected position: USB independence first
 
@@ -68,7 +68,7 @@ A future wrapper, if the launch method supports one, should:
 
 ## Blockers
 
-- No verified THEA1200 USB launch method.
+- No verified THEA1200 USB launch method; `Reference/Pandory1200` is not available in this checkout to inspect for one.
 - No THEA1200-specific reference package or hardware logs.
 - No target-compatible emulator binary/source selected.
 - No captured keyboard/controller event data.

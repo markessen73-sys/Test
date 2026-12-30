@@ -13,7 +13,7 @@ This document tracks current technical risks for Retrobro C64 on THEA1200 based 
 
 | Risk | Severity | Likelihood | Evidence / reason | Mitigation |
 |---|---:|---:|---|---|
-| Missing reference package prevents launcher verification | High | High | No Pandory/THEA1200 files found locally | Obtain reference package; hash and inspect safely. |
+| Missing visible reference package prevents launcher verification | High | High | `Reference/Pandory1200` was requested for inspection but is not present in this VM; no Pandory/THEA1200 files found locally | Make the extracted package available in this checkout, then hash and inspect safely. |
 | Emulator binary incompatible with target runtime | High | Medium | No target ABI/library evidence present | Verify architecture and dependencies before packaging. |
 | Keyboard mapping unusable for C64-specific keys | High | Medium | No target input maps or emulator config present | Build focused keymap tests early. |
 | USB layout assumptions wrong | High | Medium | No verified launcher folder convention | Derive layout from THEA1200-specific evidence, and from Pandory only if THEA1200 support is proven. |

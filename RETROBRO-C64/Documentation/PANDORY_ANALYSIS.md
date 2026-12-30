@@ -53,6 +53,18 @@ Inspect without executing unknown binaries:
 - Use archive listing and file-identification tools when needed; do not execute supplied binaries or scripts.
 - Promote only verified THEA1200-relevant findings into USB or installer design.
 
+
+## Follow-up availability check - Pandory1200
+
+A later request stated that `Reference/Pandory1200` had been downloaded and extracted. In this VM and branch, safe inspection could not locate that directory or any `Pandory1200`, `Pandory500`, or THEA1200 reference tree:
+
+- Checked `RETROBRO-C64/Reference/` with normal file listing tools: only `.gitkeep` was present.
+- Checked ignored/untracked files under `RETROBRO-C64/Reference/`: only `.gitkeep` was present.
+- Fetched `origin/cursor/retrobro-c64-research-c39b` and `origin/main`; no reference files appeared.
+- Searched `/agent/repos` for `Pandory1200`, `Pandory500`, `Reference`, and `THEA1200` reference paths; no extracted package was found.
+
+Because the reference files are not present here, no Pandory1200 architecture, filesystem image, RetroArch packaging, keyboard, controller, graphics/audio, USB mount, or return-to-environment behavior has been inspected or verified.
+
 ## Current conclusion
 
-Pandory may become useful if THEA1200 support is proven, but it cannot currently be used as a foundation for Retrobro C64 design. The immediate blocker remains a verified THEA1200 USB launch method.
+Pandory may become useful if THEA1200 support is proven, but it cannot currently be used as a foundation for Retrobro C64 design. The immediate blockers are access to the stated `Reference/Pandory1200` tree in this checkout and a verified THEA1200 USB launch method.

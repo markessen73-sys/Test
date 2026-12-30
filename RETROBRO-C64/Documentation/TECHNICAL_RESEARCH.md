@@ -10,7 +10,7 @@ This document records technical feasibility research for a Retrobro Commodore 64
 - The root `README.md` describes an unrelated GitHub Pages project named "Mickey's Boxing Gym" and browser play links, not Retrobro, THEA1200, Pandory, C64 emulation, or a USB package.
 - Before the first Retrobro documentation commit, local searches found no pre-existing files or directories matching `RETROBRO`, `A1200`, `THEA`, or `Pandory`.
 - No local emulator binaries, Pandory packages, THEA1200 firmware dumps, USB package templates, C64 ROMs, disk/tape images, manuals, keyboard maps, or prior Retrobro C64 build artifacts were present in the inspected checkout.
-- `RETROBRO-C64/Reference/` is currently a placeholder for future supplied materials; no reference package has been supplied or inspected in this repository.
+- `RETROBRO-C64/Reference/` is currently a placeholder for future supplied materials in this checkout; only `.gitkeep` is visible there. A later request stated that `Reference/Pandory1200` was extracted, but that tree is not present in this VM, including ignored/untracked checks and after fetching the relevant remote branches.
 - The requested project folders now exist under `RETROBRO-C64/`: `Reference`, `Development`, `USB_Build`, `Testing`, and `Documentation`.
 
 ## Corrected hardware position
@@ -59,7 +59,7 @@ Reference packages should be copied into `Reference/` unchanged, hashed, and ins
 |---|---:|---|
 | THEA1200 hardware documentation or dumps | Missing | Required before claiming runtime, launcher, or input compatibility. |
 | Proven THEA1200 USB launch method | Missing | Required before designing any installer or product packaging. |
-| Pandory package/documentation for THEA1200, if applicable | Missing | Pandory cannot be assumed to support THEA1200. |
+| Pandory package/documentation for THEA1200, if applicable | Missing in this VM | `Reference/Pandory1200` was requested for inspection but is not visible in this checkout. Pandory cannot be assumed to support THEA1200. |
 | Target-compatible C64 emulator | Missing | Needed for video/audio/input/media testing. |
 | VICE keyboard configuration reference for selected build | Missing | Required to generate a real keyboard map. |
 | Legal C64 ROM/test media plan | Missing | Required for compliant testing and distribution decisions. |

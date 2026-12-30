@@ -9,7 +9,7 @@ This document records what is and is not known about THEA1200 compatibility for 
 - No THEA1200 reference files, manuals, firmware extracts, logs, screenshots, hardware photos, launcher files, keyboard maps, or compatibility notes were present before this documentation work.
 - No local files matched `THEA`, `A1200`, or `RETROBRO` before this documentation was created.
 - The repository's existing `/agent/repos/Test/README.md` describes a browser game project, not target hardware integration.
-- No reference package has been supplied or inspected locally.
+- No reference package is visible or inspectable locally. A later request stated `Reference/Pandory1200` was extracted, but this VM still shows only `.gitkeep` under `RETROBRO-C64/Reference/`.
 
 ## Unknowns that must not be assumed
 
