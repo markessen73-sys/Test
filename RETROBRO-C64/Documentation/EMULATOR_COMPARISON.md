@@ -209,3 +209,26 @@ The binary contents are still opaque in the current inspection environment. Cons
 The runtime's expected USB path is `Pandory/.Apps/Vice/Vice.app`. To preserve source evidence and folder context, the recommended reference-library location is `Retrobro-C64/Reference/Pandory1200/Pandory/.Apps/Vice/Vice.app`. The GitHub upload is currently at repository root; it has not been moved or modified.
 
 The next inspection step requires the binary to be downloaded into a filesystem-capable environment and the SquashFS contents listed/extracted read-only. Do not execute `AppRun` or any bundled executable.
+
+## VICE.app read-only filesystem inspection — 30 December 2026
+
+A temporary copy of the root-level `Vice.app` blob from `origin/main` was listed with `unsquashfs`; no bundled executable was run. Findings:
+
+- SquashFS AppDir is valid and contains `AppRun` plus `app.conf`.
+- `app.conf` declares `name=VICE`, `version=3.10`, `runtime=pandory-gcc10-v1`.
+- Bundled VICE-family executables include `x64`, `x64sc`, `x128`, `x64dtv`, `xscpu64`, `xvic`, `xpet`, `xplus4`, `xcbm2`, `xcbm5x0`, and `vsid`.
+- `file`/`readelf` metadata for `x64`, `x64sc`, `vice-menu`, and `vice-setup` shows ELF32 little-endian ARM EABI5 hard-float executables, dynamically linked with interpreter `/lib/ld-linux-armhf.so.3`.
+- `x64` requires `libz`, `libdl`, `libSDL2`, `libSDL2_image`, `libcurl`, `libstdc++`, `libm`, `libgcc_s`, `libpthread`, and `libc`.
+- `AppRun` sets `PANDORY_MENU_MODEL=THEA1200` by default, uses `SDL_VIDEODRIVER=malifb` without `DISPLAY`, uses `SDL_VIDEODRIVER=x11` plus an EGL shim when `DISPLAY` is set, sets `SDL_RENDER_DRIVER=opengles2`, and sets `SDL_AUDIODRIVER=alsa`.
+- `AppRun` creates per-app XDG config/data/cache/state directories under `$APPDATADIR`; each mode uses `$XDG_CONFIG_HOME/$mode.vicerc`.
+- Initial `vicerc` files contain only `[Version]` and `ConfigVersion=3.10`; no bundled VICE keymap files were found by the file listing search.
+- The wrapper defaults the menu key away from missing F12 to F10 (`-menukey 1073741891`) unless a custom value is saved or passed later.
+- VICE data files are not bundled directly; `AppRun` expects `vice-3.10.tar.gz` or `vice-3.10.zip` under `$APPDATADIR`, or a legacy RetroArch system path, validates `data-required.sha256`, then imports into `$XDG_DATA_HOME/vice`.
+- `desktop-modes.txt` maps `x64` to “Commodore 64 - Fast” and `x64sc` to “Commodore 64 - Accurate”.
+- Licence/provenance files include `licenses/VICE-COPYING`, source/provenance scripts, and VICE return-menu patches that relabel “Quit emulator” as “Return to THEA1200 Menu” based on `PANDORY_MENU_MODEL`.
+
+Remaining unknowns after this inspection:
+
+- Physical THEA1200 keyboard event values and whether VICE receives every needed key through SDL.
+- Actual C64 BASIC typing, joystick, audio/video performance, and clean return behavior on hardware.
+- Whether distribution of the VICE data archive and any ROM/data payload is allowed for the intended Retrobro package.

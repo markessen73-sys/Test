@@ -110,3 +110,7 @@ The SDL GameControllerDB file is for gamepads, not keyboard events. The keyboard
 The supplied HDF launchers expose two C64 entry points: `vice-x64` and `vice-x64sc`. The shared runtime dispatches those modes to `Pandory/.Apps/Vice/Vice.app` with arguments `x64` and `x64sc` respectively. This gives us known first test targets once the VICE AppDir is available.
 
 The runtime includes SDL2/SDL3 and ALSA components, but does not contain the VICE AppDir or the physical THEA1200 keyboard map. Before the BASIC keyboard test, inspect `Vice.app` for its AppRun, binary architecture, libraries and keyboard configuration. Then perform the existing test plan on actual hardware. No input mapping should be marked verified based solely on SDL library presence.
+
+## VICE.app-specific test additions — 30 December 2026
+
+Because `AppRun` defaults the VICE menu key to F10 when F12 is absent, the keyboard test must verify that F10 opens the VICE menu and does not conflict with C64 function-key use. Test both `x64` and `x64sc`, confirm their separate `$mode.vicerc` files are created, and check whether any manually selected VICE keymap option persists across relaunch.

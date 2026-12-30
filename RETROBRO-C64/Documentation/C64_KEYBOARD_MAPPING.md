@@ -163,3 +163,7 @@ The supplied Amiberry CFG files contain joystick/mouse mapping fields, but all 3
 The supplied Linux runtime contains SDL2/SDL3 libraries. Its shared-SDL metadata identifies a custom SDL2 build with the source label `sdl2-evdev-cache1200`. This is a useful lead that the runtime has a target-specific SDL input layer, but the runtime image does not contain an explicit table of THEA1200 physical keyboard scancodes or VICE C64 key assignments.
 
 The `gamecontrollerdb.txt` file remains an SDL game-controller database, not a keyboard map. The Amiberry CFG files are UAE machine/controller settings and do not provide VICE keyboard mappings. Actual physical keys, modifiers, special keys, press/release events and repeat behavior must still be captured on THEA1200 hardware and checked against the VICE AppDir configuration.
+
+## VICE.app keyboard-related evidence — 30 December 2026
+
+Read-only `Vice.app` inspection found no bundled VICE keymap files. `AppRun` creates per-mode config files at `$XDG_CONFIG_HOME/$mode.vicerc` and initializes them only with `ConfigVersion=3.10`. It changes the VICE menu key from missing F12 to F10 (`-menukey 1073741891`) unless a user/custom setting already exists. This is useful product evidence, but it is not a THEA1200 physical keyboard map. Physical key events and C64 special keys still require hardware capture through SDL/VICE.
